@@ -1,3 +1,4 @@
+// Purpose: Lists the project parts and build plugins.
 pluginManagement {
     val flutterSdkPath =
         run {

@@ -1,3 +1,4 @@
+# Purpose: Reads the server settings from .env.
 from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict

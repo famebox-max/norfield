@@ -1,3 +1,4 @@
+# Purpose: Files git must never upload, for the whole repo.
 # Miscellaneous
 *.class
 *.log

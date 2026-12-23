@@ -1,3 +1,4 @@
+# Purpose: Flutter files git must not upload.
 # Miscellaneous
 *.class
 *.log

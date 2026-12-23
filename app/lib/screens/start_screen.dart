@@ -1,3 +1,4 @@
+// Purpose: First screen the user sees (empty for now).
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';

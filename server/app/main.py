@@ -1,3 +1,4 @@
+# Purpose: Starts the server and holds the /health address.
 from fastapi import FastAPI
 
 from app.config import settings

@@ -1,3 +1,4 @@
+// Purpose: How to build this Android app (ID, versions).
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.

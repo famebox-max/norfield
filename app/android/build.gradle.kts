@@ -1,3 +1,4 @@
+// Purpose: Build settings shared by the whole Android project.
 allprojects {
     repositories {
         google()

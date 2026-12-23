@@ -1,3 +1,4 @@
+<!-- Purpose: How to run and test the server. -->
 # Server: FastAPI server
 
 ## Run the server
