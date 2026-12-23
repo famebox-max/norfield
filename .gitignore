@@ -46,3 +46,11 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Secrets and Python
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/

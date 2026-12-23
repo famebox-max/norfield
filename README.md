@@ -15,3 +15,7 @@ Farmers cannot prove the quality of their produce, are invisible to buyers, and 
 1. Verifiable quality profile: farmers record origin, harvest date, and photos so buyers can check quality.
 2. Marketplace visibility: farmers list available produce and buyers can find and contact them.
 3. Supply and climate overview: shows expected supply per crop and weather information to guide timing.
+
+# What We Are Building
+
+FarmLink Intelligence is a mobile app that links farmers and buyers, with farm quality scores, farmer trust scores and harvest forecast alerts.
