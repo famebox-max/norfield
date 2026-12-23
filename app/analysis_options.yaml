@@ -1,3 +1,4 @@
+# Purpose: Code quality rules used by flutter analyze.
 # This file configures the analyzer, which statically analyzes Dart code to
 # check for errors, warnings, and lints.
 #

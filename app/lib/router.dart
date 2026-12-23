@@ -1,3 +1,4 @@
+// Purpose: List of the app screens and their addresses.
 import 'package:go_router/go_router.dart';
 
 import 'screens/start_screen.dart';

@@ -1,4 +1,5 @@
 {
+  "@@comment": "Purpose: All English text shown in the app.",
   "@@locale": "en",
   "appTitle": "FarmLink Intelligence"
 }

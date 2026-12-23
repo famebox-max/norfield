@@ -1,3 +1,4 @@
+<!-- Purpose: How to run and check the mobile app. -->
 # App: Flutter mobile app
 
 ## Run the app (Android first)

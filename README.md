@@ -1,3 +1,4 @@
+<!-- Purpose: Front page: introduces the project. -->
 # Norfield
 
 ## Team

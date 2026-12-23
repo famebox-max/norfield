@@ -1,3 +1,4 @@
+# Purpose: Server files git must not upload.
 .env
 .venv/
 __pycache__/
