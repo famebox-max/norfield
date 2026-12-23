@@ -1,0 +1,14 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../l10n/app_localizations.dart';
+
+class StartScreen extends StatelessWidget {
+  const StartScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.appTitle)),
+    );
+  }
+}
