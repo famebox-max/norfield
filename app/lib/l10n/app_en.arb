@@ -1,5 +1,40 @@
 {
   "@@comment": "Purpose: All English text shown in the app.",
   "@@locale": "en",
-  "appTitle": "FarmLink Intelligence"
+  "appTitle": "FarmLink Intelligence",
+  "notificationsTitle": "Notifications",
+  "notificationsSubtitle": "Harvest alerts, pre-order matches, and platform updates.",
+  "markAllRead": "Mark all read",
+  "filterAll": "All",
+  "filterUnread": "Unread",
+  "filterHarvest": "Harvest alerts",
+  "filterSystem": "System",
+  "filterCount": "{label} ({count})",
+  "@filterCount": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "marketplace": "Marketplace",
+  "myAlerts": "My alerts",
+  "accountMenu": "Account menu",
+  "welcomePage": "Welcome page",
+  "logOut": "Log out",
+  "notBuiltYet": "{feature} is not built yet",
+  "@notBuiltYet": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyTitle": "No notifications yet",
+  "emptyHint": "Set a harvest alert and matches will appear here.",
+  "emptyFilterTitle": "Nothing in this filter",
+  "emptyFilterHint": "Choose All to see your other notifications."
 }
