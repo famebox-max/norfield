@@ -369,6 +369,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delivery date cannot be in the future.'**
   String get errorDeliveredInFuture;
+
+  /// No description provided for @rateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate seller'**
+  String get rateTitle;
+
+  /// No description provided for @backToNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Notifications'**
+  String get backToNotifications;
+
+  /// No description provided for @notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
+
+  /// No description provided for @rateSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} · {quantity} kg · {amount} XAF'**
+  String rateSummary(String crop, int quantity, String amount);
+
+  /// No description provided for @completedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed {date}'**
+  String completedOn(String date);
+
+  /// No description provided for @rateQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How was your experience with {name}?'**
+  String rateQuestion(String name);
+
+  /// No description provided for @starCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 star} other{{count} stars}}'**
+  String starCount(int count);
+
+  /// No description provided for @ratingPoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get ratingPoor;
+
+  /// No description provided for @ratingFair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get ratingFair;
+
+  /// No description provided for @ratingGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get ratingGood;
+
+  /// No description provided for @ratingVeryGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Very good'**
+  String get ratingVeryGood;
+
+  /// No description provided for @ratingExcellent.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get ratingExcellent;
+
+  /// No description provided for @ratingValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{stars} / 5 · {word}'**
+  String ratingValue(int stars, String word);
+
+  /// No description provided for @commentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment (optional)'**
+  String get commentLabel;
+
+  /// No description provided for @commentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Share feedback on produce freshness, packaging, or handoff...'**
+  String get commentHint;
+
+  /// No description provided for @trustNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rating directly updates the farmer\'s public trust score.'**
+  String get trustNote;
+
+  /// No description provided for @sendRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Send rating'**
+  String get sendRating;
+
+  /// No description provided for @notNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNow;
+
+  /// No description provided for @ratingThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for rating'**
+  String get ratingThanks;
+
+  /// No description provided for @ratingSentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You rated this sale 1 star.} other{You rated this sale {count} stars.}} {name}\'s trust score has been updated.'**
+  String ratingSentBody(int count, String name);
+
+  /// No description provided for @backToMarketplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to marketplace'**
+  String get backToMarketplace;
+
+  /// No description provided for @marketplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Marketplace'**
+  String get marketplace;
 }
 
 class _AppLocalizationsDelegate

@@ -176,4 +176,96 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorDeliveredInFuture => 'Delivery date cannot be in the future.';
+
+  @override
+  String get rateTitle => 'Rate seller';
+
+  @override
+  String get backToNotifications => 'Back to Notifications';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String rateSummary(String crop, int quantity, String amount) {
+    return '$crop · $quantity kg · $amount XAF';
+  }
+
+  @override
+  String completedOn(String date) {
+    return 'Completed $date';
+  }
+
+  @override
+  String rateQuestion(String name) {
+    return 'How was your experience with $name?';
+  }
+
+  @override
+  String starCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars',
+      one: '1 star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ratingPoor => 'Poor';
+
+  @override
+  String get ratingFair => 'Fair';
+
+  @override
+  String get ratingGood => 'Good';
+
+  @override
+  String get ratingVeryGood => 'Very good';
+
+  @override
+  String get ratingExcellent => 'Excellent';
+
+  @override
+  String ratingValue(int stars, String word) {
+    return '$stars / 5 · $word';
+  }
+
+  @override
+  String get commentLabel => 'Comment (optional)';
+
+  @override
+  String get commentHint =>
+      'Share feedback on produce freshness, packaging, or handoff...';
+
+  @override
+  String get trustNote =>
+      'Your rating directly updates the farmer\'s public trust score.';
+
+  @override
+  String get sendRating => 'Send rating';
+
+  @override
+  String get notNow => 'Not now';
+
+  @override
+  String get ratingThanks => 'Thank you for rating';
+
+  @override
+  String ratingSentBody(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You rated this sale $count stars.',
+      one: 'You rated this sale 1 star.',
+    );
+    return '$_temp0 $name\'s trust score has been updated.';
+  }
+
+  @override
+  String get backToMarketplace => 'Back to marketplace';
+
+  @override
+  String get marketplace => 'Marketplace';
 }

@@ -8,40 +8,118 @@
   "activeListing": "Active listing",
   "statusActive": "Active",
   "listingSummary": "{remaining} kg remaining · {price} XAF/kg",
-  "@listingSummary": {"placeholders": {"remaining": {"type": "int"}, "price": {"type": "int"}}},
+  "@listingSummary": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "price": {
+        "type": "int"
+      }
+    }
+  },
   "acceptedBuyer": "Accepted buyer",
   "acceptedBuyerHint": "Only buyers with an accepted contact request are listed.",
   "buyerOption": "{name} · {organisation}",
-  "@buyerOption": {"placeholders": {"name": {"type": "String"}, "organisation": {"type": "String"}}},
+  "@buyerOption": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "organisation": {
+        "type": "String"
+      }
+    }
+  },
   "quantityLabel": "Quantity (kg)",
   "amountLabel": "Amount (XAF)",
   "scoresTitle": "Scores saved with this sale",
   "scoresBody": "Quality {quality}/100 and Trust {trust}/5.0 are attached automatically when completed.",
-  "@scoresBody": {"placeholders": {"quality": {"type": "int"}, "trust": {"type": "String"}}},
+  "@scoresBody": {
+    "placeholders": {
+      "quality": {
+        "type": "int"
+      },
+      "trust": {
+        "type": "String"
+      }
+    }
+  },
   "markCompleted": "Mark as completed",
   "savePending": "Save as pending",
   "cancel": "Cancel",
   "saleCompletedTitle": "Sale marked as completed",
   "saleCompletedBody": "{quantity} kg sold to {buyer} for {amount} XAF.",
-  "@saleCompletedBody": {"placeholders": {"quantity": {"type": "int"}, "buyer": {"type": "String"}, "amount": {"type": "String"}}},
+  "@saleCompletedBody": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      },
+      "buyer": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "salePendingTitle": "Sale saved as pending",
   "salePendingBody": "Pending sale with {buyer} saved. Mark it completed once handed over.",
-  "@salePendingBody": {"placeholders": {"buyer": {"type": "String"}}},
+  "@salePendingBody": {
+    "placeholders": {
+      "buyer": {
+        "type": "String"
+      }
+    }
+  },
   "recordDelivery": "Record delivery",
   "backToListings": "Back to listings",
   "errorQuantity": "Enter a whole number of kg above 0.",
   "errorQuantityTooHigh": "Only {remaining} kg remain.",
-  "@errorQuantityTooHigh": {"placeholders": {"remaining": {"type": "int"}}},
+  "@errorQuantityTooHigh": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
   "errorAmount": "Enter an amount above 0 XAF.",
   "notBuiltYet": "{feature} is not built yet",
-  "@notBuiltYet": {"placeholders": {"feature": {"type": "String"}}},
+  "@notBuiltYet": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
   "backToRecordSale": "Back to Record Sale",
   "completedSale": "Completed sale",
   "statusCompleted": "Completed",
   "saleSummary": "{crop} · {quantity} kg",
-  "@saleSummary": {"placeholders": {"crop": {"type": "String"}, "quantity": {"type": "int"}}},
+  "@saleSummary": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
   "saleDetails": "Buyer: {buyer} · {amount} XAF · {date}",
-  "@saleDetails": {"placeholders": {"buyer": {"type": "String"}, "amount": {"type": "String"}, "date": {"type": "String"}}},
+  "@saleDetails": {
+    "placeholders": {
+      "buyer": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "expectedDate": "Expected delivery date",
   "wasDelivered": "Was it delivered?",
   "delivered": "Delivered",
@@ -50,12 +128,100 @@
   "calculatedStatus": "Calculated status",
   "onTime": "On time",
   "lateBy": "{days, plural, =1{Late by 1 day} other{Late by {days} days}}",
-  "@lateBy": {"placeholders": {"days": {"type": "int"}}},
+  "@lateBy": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "saveDelivery": "Save delivery record",
   "deliverySavedTitle": "Delivery record saved",
   "deliverySavedBody": "Recorded as \"{status}\". Your trust score delivery factor has been updated.",
-  "@deliverySavedBody": {"placeholders": {"status": {"type": "String"}}},
+  "@deliverySavedBody": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "backToDashboard": "Back to dashboard",
   "errorDeliveredBeforeSale": "Delivery cannot be before the sale date.",
-  "errorDeliveredInFuture": "Delivery date cannot be in the future."
+  "errorDeliveredInFuture": "Delivery date cannot be in the future.",
+  "rateTitle": "Rate seller",
+  "backToNotifications": "Back to Notifications",
+  "notifications": "Notifications",
+  "rateSummary": "{crop} · {quantity} kg · {amount} XAF",
+  "@rateSummary": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "completedOn": "Completed {date}",
+  "@completedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rateQuestion": "How was your experience with {name}?",
+  "@rateQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "starCount": "{count, plural, =1{1 star} other{{count} stars}}",
+  "@starCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ratingPoor": "Poor",
+  "ratingFair": "Fair",
+  "ratingGood": "Good",
+  "ratingVeryGood": "Very good",
+  "ratingExcellent": "Excellent",
+  "ratingValue": "{stars} / 5 · {word}",
+  "@ratingValue": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "commentLabel": "Comment (optional)",
+  "commentHint": "Share feedback on produce freshness, packaging, or handoff...",
+  "trustNote": "Your rating directly updates the farmer's public trust score.",
+  "sendRating": "Send rating",
+  "notNow": "Not now",
+  "ratingThanks": "Thank you for rating",
+  "ratingSentBody": "{count, plural, =1{You rated this sale 1 star.} other{You rated this sale {count} stars.}} {name}'s trust score has been updated.",
+  "@ratingSentBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backToMarketplace": "Back to marketplace",
+  "marketplace": "Marketplace"
 }
