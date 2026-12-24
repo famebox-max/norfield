@@ -54,9 +54,7 @@ class _SaleFormState extends State<SaleForm> {
           const SizedBox(height: 12),
           if (done)
             FilledButton(
-              onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(text.notBuiltYet(text.recordDelivery))),
-              ),
+              onPressed: () => context.go('/record-delivery'),
               child: Text(text.recordDelivery),
             ),
           OutlinedButton(

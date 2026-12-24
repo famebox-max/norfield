@@ -104,4 +104,76 @@ class AppLocalizationsEn extends AppLocalizations {
   String notBuiltYet(String feature) {
     return '$feature is not built yet';
   }
+
+  @override
+  String get backToRecordSale => 'Back to Record Sale';
+
+  @override
+  String get completedSale => 'Completed sale';
+
+  @override
+  String get statusCompleted => 'Completed';
+
+  @override
+  String saleSummary(String crop, int quantity) {
+    return '$crop · $quantity kg';
+  }
+
+  @override
+  String saleDetails(String buyer, String amount, String date) {
+    return 'Buyer: $buyer · $amount XAF · $date';
+  }
+
+  @override
+  String get expectedDate => 'Expected delivery date';
+
+  @override
+  String get wasDelivered => 'Was it delivered?';
+
+  @override
+  String get delivered => 'Delivered';
+
+  @override
+  String get notDelivered => 'Not delivered';
+
+  @override
+  String get deliveredOn => 'Delivered on';
+
+  @override
+  String get calculatedStatus => 'Calculated status';
+
+  @override
+  String get onTime => 'On time';
+
+  @override
+  String lateBy(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Late by $days days',
+      one: 'Late by 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get saveDelivery => 'Save delivery record';
+
+  @override
+  String get deliverySavedTitle => 'Delivery record saved';
+
+  @override
+  String deliverySavedBody(String status) {
+    return 'Recorded as \"$status\". Your trust score delivery factor has been updated.';
+  }
+
+  @override
+  String get backToDashboard => 'Back to dashboard';
+
+  @override
+  String get errorDeliveredBeforeSale =>
+      'Delivery cannot be before the sale date.';
+
+  @override
+  String get errorDeliveredInFuture => 'Delivery date cannot be in the future.';
 }

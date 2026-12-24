@@ -255,6 +255,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{feature} is not built yet'**
   String notBuiltYet(String feature);
+
+  /// No description provided for @backToRecordSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Record Sale'**
+  String get backToRecordSale;
+
+  /// No description provided for @completedSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed sale'**
+  String get completedSale;
+
+  /// No description provided for @statusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get statusCompleted;
+
+  /// No description provided for @saleSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} · {quantity} kg'**
+  String saleSummary(String crop, int quantity);
+
+  /// No description provided for @saleDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyer: {buyer} · {amount} XAF · {date}'**
+  String saleDetails(String buyer, String amount, String date);
+
+  /// No description provided for @expectedDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected delivery date'**
+  String get expectedDate;
+
+  /// No description provided for @wasDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Was it delivered?'**
+  String get wasDelivered;
+
+  /// No description provided for @delivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get delivered;
+
+  /// No description provided for @notDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Not delivered'**
+  String get notDelivered;
+
+  /// No description provided for @deliveredOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered on'**
+  String get deliveredOn;
+
+  /// No description provided for @calculatedStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculated status'**
+  String get calculatedStatus;
+
+  /// No description provided for @onTime.
+  ///
+  /// In en, this message translates to:
+  /// **'On time'**
+  String get onTime;
+
+  /// No description provided for @lateBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Late by 1 day} other{Late by {days} days}}'**
+  String lateBy(int days);
+
+  /// No description provided for @saveDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Save delivery record'**
+  String get saveDelivery;
+
+  /// No description provided for @deliverySavedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery record saved'**
+  String get deliverySavedTitle;
+
+  /// No description provided for @deliverySavedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded as \"{status}\". Your trust score delivery factor has been updated.'**
+  String deliverySavedBody(String status);
+
+  /// No description provided for @backToDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to dashboard'**
+  String get backToDashboard;
+
+  /// No description provided for @errorDeliveredBeforeSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery cannot be before the sale date.'**
+  String get errorDeliveredBeforeSale;
+
+  /// No description provided for @errorDeliveredInFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery date cannot be in the future.'**
+  String get errorDeliveredInFuture;
 }
 
 class _AppLocalizationsDelegate
