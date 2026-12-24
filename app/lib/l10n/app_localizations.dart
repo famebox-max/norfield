@@ -99,6 +99,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'FarmLink Intelligence'**
   String get appTitle;
+
+  /// No description provided for @brandName.
+  ///
+  /// In en, this message translates to:
+  /// **'Norfield'**
+  String get brandName;
+
+  /// No description provided for @recordSaleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a sale'**
+  String get recordSaleTitle;
+
+  /// No description provided for @backToMyListings.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to My Listings'**
+  String get backToMyListings;
+
+  /// No description provided for @activeListing.
+  ///
+  /// In en, this message translates to:
+  /// **'Active listing'**
+  String get activeListing;
+
+  /// No description provided for @statusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get statusActive;
+
+  /// No description provided for @listingSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{remaining} kg remaining · {price} XAF/kg'**
+  String listingSummary(int remaining, int price);
+
+  /// No description provided for @acceptedBuyer.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted buyer'**
+  String get acceptedBuyer;
+
+  /// No description provided for @acceptedBuyerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only buyers with an accepted contact request are listed.'**
+  String get acceptedBuyerHint;
+
+  /// No description provided for @buyerOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {organisation}'**
+  String buyerOption(String name, String organisation);
+
+  /// No description provided for @quantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity (kg)'**
+  String get quantityLabel;
+
+  /// No description provided for @amountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (XAF)'**
+  String get amountLabel;
+
+  /// No description provided for @scoresTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scores saved with this sale'**
+  String get scoresTitle;
+
+  /// No description provided for @scoresBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality {quality}/100 and Trust {trust}/5.0 are attached automatically when completed.'**
+  String scoresBody(int quality, String trust);
+
+  /// No description provided for @markCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as completed'**
+  String get markCompleted;
+
+  /// No description provided for @savePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as pending'**
+  String get savePending;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @saleCompletedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale marked as completed'**
+  String get saleCompletedTitle;
+
+  /// No description provided for @saleCompletedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} kg sold to {buyer} for {amount} XAF.'**
+  String saleCompletedBody(int quantity, String buyer, String amount);
+
+  /// No description provided for @salePendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale saved as pending'**
+  String get salePendingTitle;
+
+  /// No description provided for @salePendingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending sale with {buyer} saved. Mark it completed once handed over.'**
+  String salePendingBody(String buyer);
+
+  /// No description provided for @recordDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Record delivery'**
+  String get recordDelivery;
+
+  /// No description provided for @backToListings.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to listings'**
+  String get backToListings;
+
+  /// No description provided for @errorQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number of kg above 0.'**
+  String get errorQuantity;
+
+  /// No description provided for @errorQuantityTooHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {remaining} kg remain.'**
+  String errorQuantityTooHigh(int remaining);
+
+  /// No description provided for @errorAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount above 0 XAF.'**
+  String get errorAmount;
+
+  /// No description provided for @notBuiltYet.
+  ///
+  /// In en, this message translates to:
+  /// **'{feature} is not built yet'**
+  String notBuiltYet(String feature);
 }
 
 class _AppLocalizationsDelegate
