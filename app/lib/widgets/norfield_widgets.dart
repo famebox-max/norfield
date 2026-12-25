@@ -1,0 +1,255 @@
+// Purpose: Widgets shared by the Norfield screens.
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import '../theme/norfield_theme.dart';
+
+void notice(BuildContext context, String screen) {
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text('$screen is not built yet.')));
+}
+
+/// Bordered rounded box used for almost every card.
+class AppCard extends StatelessWidget {
+  const AppCard({
+    super.key,
+    required this.child,
+    this.color = C.surface,
+    this.borderColor = C.outline,
+    this.padding = const EdgeInsets.all(12),
+  });
+
+  final Widget child;
+  final Color color;
+  final Color borderColor;
+  final EdgeInsets padding;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: double.infinity,
+        padding: padding,
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: borderColor),
+        ),
+        child: child,
+      );
+}
+
+class Pill extends StatelessWidget {
+  const Pill(this.text,
+      {super.key,
+      this.bg = C.primaryContainer,
+      this.fg = C.onPrimaryContainer,
+      this.borderColor,
+      this.dot});
+
+  final String text;
+  final Color bg;
+  final Color fg;
+  final Color? borderColor;
+  final Color? dot;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.circular(4),
+          border:
+              borderColor == null ? null : Border.all(color: borderColor!),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (dot != null) ...[
+              Icon(Icons.circle, size: 8, color: dot),
+              const SizedBox(width: 4),
+            ],
+            Text(text, style: T.small(fg)),
+          ],
+        ),
+      );
+}
+
+class ProgressBar extends StatelessWidget {
+  const ProgressBar(this.value,
+      {super.key, this.color = C.primary, this.height = 6});
+
+  final double value;
+  final Color color;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+        borderRadius: BorderRadius.circular(99),
+        child: LinearProgressIndicator(
+          value: value,
+          minHeight: height,
+          color: color,
+          backgroundColor: C.container,
+        ),
+      );
+}
+
+/// Equal-width, equal-height cells in rows of [columns].
+class EqualGrid extends StatelessWidget {
+  const EqualGrid(
+      {super.key, required this.children, this.columns = 2, this.gap = 8});
+
+  final List<Widget> children;
+  final int columns;
+  final double gap;
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = <Widget>[];
+    for (var i = 0; i < children.length; i += columns) {
+      if (i > 0) rows.add(SizedBox(height: gap));
+      rows.add(IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (var j = 0; j < columns; j++) ...[
+              if (j > 0) SizedBox(width: gap),
+              Expanded(
+                child: i + j < children.length
+                    ? children[i + j]
+                    : const SizedBox(),
+              ),
+            ],
+          ],
+        ),
+      ));
+    }
+    return Column(children: rows);
+  }
+}
+
+class SectionHeader extends StatelessWidget {
+  const SectionHeader(this.title, {super.key, this.trailing});
+
+  final String title;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Row(
+          children: [
+            Expanded(
+                child: Text(title,
+                    style: T.headlineMd(C.onPrimaryContainer))),
+            if (trailing != null) trailing!,
+          ],
+        ),
+      );
+}
+
+/// Top bar for the Dashboard and My Farms screens.
+class FarmerAppBar extends StatelessWidget implements PreferredSizeWidget {
+  const FarmerAppBar({super.key, required this.onNotifications});
+
+  final VoidCallback onNotifications;
+
+  @override
+  Size get preferredSize => const Size.fromHeight(64);
+
+  @override
+  Widget build(BuildContext context) {
+    return AppBar(
+      toolbarHeight: 64,
+      backgroundColor: C.surface,
+      surfaceTintColor: Colors.transparent,
+      automaticallyImplyLeading: false,
+      shape: const Border(bottom: BorderSide(color: C.container)),
+      titleSpacing: 20,
+      title: Row(children: [
+        Container(
+          width: 36,
+          height: 36,
+          decoration: BoxDecoration(
+              color: C.primary, borderRadius: BorderRadius.circular(8)),
+          child: const Icon(Icons.eco, color: Colors.white, size: 20),
+        ),
+        const SizedBox(width: 8),
+        Text('Norfield', style: T.headlineMd(C.onPrimaryContainer)),
+      ]),
+      actions: [
+        IconButton(
+          tooltip: 'Notifications',
+          onPressed: onNotifications,
+          icon: const Badge(
+            label: Text('3'),
+            backgroundColor: C.primary,
+            child: Icon(Icons.notifications_outlined),
+          ),
+        ),
+        PopupMenuButton<String>(
+          tooltip: 'Account menu',
+          position: PopupMenuPosition.under,
+          onSelected: (v) => notice(context, v),
+          itemBuilder: (_) => [
+            PopupMenuItem(
+              enabled: false,
+              child: Text('Jean Mbarga\nFarmer · West Region',
+                  style: T.label()),
+            ),
+            const PopupMenuItem(
+                value: 'Welcome page', child: Text('Welcome page')),
+            const PopupMenuItem(value: 'Log out', child: Text('Log out')),
+          ],
+          icon: CircleAvatar(
+            radius: 16,
+            backgroundColor: C.primaryContainer,
+            child: Text('JM', style: T.label(C.onPrimaryContainer)),
+          ),
+        ),
+        const SizedBox(width: 12),
+      ],
+    );
+  }
+}
+
+class FarmerNavBar extends StatelessWidget {
+  const FarmerNavBar({super.key, required this.index});
+
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    return NavigationBar(
+      selectedIndex: index,
+      backgroundColor: C.surface,
+      indicatorColor: C.primaryContainer,
+      onDestinationSelected: (i) {
+        if (i == index) return;
+        switch (i) {
+          case 0:
+            context.go('/dashboard');
+          case 1:
+            context.go('/farms');
+          case 2:
+            notice(context, 'My Listings');
+          case 3:
+            context.push('/forecast');
+          case 4:
+            notice(context, 'Trust Score');
+        }
+      },
+      destinations: const [
+        NavigationDestination(
+            icon: Icon(Icons.dashboard_outlined), label: 'Dashboard'),
+        NavigationDestination(
+            icon: Icon(Icons.agriculture_outlined), label: 'My farms'),
+        NavigationDestination(
+            icon: Icon(Icons.inventory_2_outlined), label: 'Listings'),
+        NavigationDestination(
+            icon: Icon(Icons.event_available_outlined), label: 'Forecasts'),
+        NavigationDestination(
+            icon: Icon(Icons.verified_user_outlined), label: 'Trust'),
+      ],
+    );
+  }
+}
