@@ -1,16 +1,51 @@
-# Purpose: Account addresses. For now: register (API-001).
+# Purpose: Account addresses: register (API-001), login (API-002) and logout.
 import re
+from datetime import datetime, timedelta, timezone
 
-from fastapi import APIRouter, Body
+from fastapi import APIRouter, Body, Depends, Header
 
 from app import store
-from app.errors import validation_error
-from app.security import hash_password
+from app.errors import ApiError, validation_error
+from app.security import check_password, hash_password, hash_token, new_token
 
 router = APIRouter(prefix="/api/v1/auth")
 
 EMAIL = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
 PHONE = re.compile(r"\+237[0-9]{9}")
+LOGIN_LASTS = timedelta(days=7)
+# Used when the email is unknown, so that answer takes as long as a wrong password.
+NO_USER_HASH = hash_password(new_token())
+
+
+def now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def wrong_login() -> ApiError:
+    return ApiError(401, "unauthenticated", "Incorrect email or password. Please try again.")
+
+
+def blocked_account() -> ApiError:
+    return ApiError(403, "forbidden", "This account cannot be used. Please contact support.")
+
+
+def current_login(authorization: str | None = Header(None)) -> tuple[dict, str]:
+    """For every logged-in address: returns (user, token hash) or refuses.
+    The user is read again each time, so a suspended user is blocked at once."""
+    refused = ApiError(401, "unauthenticated", "Please log in.")
+    scheme, _, token = (authorization or "").partition(" ")
+    if scheme.lower() != "bearer" or not token:
+        raise refused
+    token_hash = hash_token(token)
+    login_row = store.find_token(token_hash)
+    if not login_row or login_row["revoked_at"] or login_row["expires_at"] <= now():
+        raise refused
+    user = store.get_user(login_row["user_id"])
+    if not user:
+        raise refused
+    if user["suspended_at"] or user["deleted_at"]:
+        raise blocked_account()
+    return user, token_hash
 
 
 def check_registration(data: dict) -> tuple[dict, list]:
@@ -95,3 +130,53 @@ def register(data: dict = Body()):
 
     shown = ("id", "role", "first_name", "last_name", "email", "verification_status")
     return {"user": {key: saved[key] for key in shown}}
+
+
+@router.post("/login")
+def login(data: dict = Body()):
+    email, password = data.get("email"), data.get("password")
+    missing = [
+        {"field": name, "code": "required", "message": "This field is required."}
+        for name, value in (("email", email), ("password", password))
+        if not isinstance(value, str) or not value
+    ]
+    if missing:
+        raise validation_error(missing)
+
+    user = store.find_user_by_email(email.strip())
+    if not user:
+        check_password(password, NO_USER_HASH)
+        raise wrong_login()
+
+    wait = store.start_login_attempt(user["id"], now())
+    if wait:
+        raise ApiError(
+            429,
+            "rate_limited",
+            "Too many wrong passwords. Try again later.",
+            extra={"retry_after_seconds": wait},
+        )
+    if not check_password(password, user["password_hash"]):
+        raise wrong_login()
+    store.reset_login_attempts(user["id"])
+
+    if user["suspended_at"] or user["deleted_at"]:
+        raise blocked_account()
+
+    token = new_token()
+    expires_at = (now() + LOGIN_LASTS).replace(microsecond=0)
+    store.add_token(hash_token(token), user["id"], expires_at)
+
+    shown = ("id", "role", "first_name", "last_name", "verification_status")
+    return {
+        "access_token": token,
+        "token_type": "Bearer",
+        "expires_at": expires_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "user": {key: user[key] for key in shown},
+    }
+
+
+@router.post("/logout", status_code=204)
+def logout(current: tuple = Depends(current_login)):
+    _, token_hash = current
+    store.revoke_token(token_hash, now())

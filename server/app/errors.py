@@ -7,11 +7,12 @@ from fastapi.responses import JSONResponse
 
 
 class ApiError(Exception):
-    def __init__(self, status: int, code: str, message: str, fields: list | None = None):
+    def __init__(self, status: int, code: str, message: str, fields: list | None = None, extra: dict | None = None):
         self.status = status
         self.code = code
         self.message = message
         self.fields = fields or []
+        self.extra = extra or {}
 
 
 def error_response(error: ApiError) -> JSONResponse:
@@ -20,6 +21,7 @@ def error_response(error: ApiError) -> JSONResponse:
         "message": error.message,
         "fields": error.fields,
         "request_id": uuid.uuid4().hex[:8],
+        **error.extra,
     }
     return JSONResponse(status_code=error.status, content={"error": body})
 
