@@ -1,9 +1,13 @@
 # Purpose: Starts the server and holds the /health address.
 from fastapi import FastAPI
 
+from app.auth import router as auth_router
 from app.config import settings
+from app.errors import add_error_handlers
 
 app = FastAPI(title=settings.app_name)
+add_error_handlers(app)
+app.include_router(auth_router)
 
 
 @app.get("/health")
