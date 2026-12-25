@@ -69,3 +69,18 @@ def calculate_trust_score(
         is_rated=True,
         **{f"{name}_score": _round(value) for name, value in factors.items()},
     )
+
+
+def calculate_profile_completeness(
+    *,
+    first_name: str | None,
+    last_name: str | None,
+    email: str | None,
+    phone: str | None,
+    region_id: int | None,
+    primary_crop_category: str | None,
+) -> int:
+    """Return the percent of the six counted fields that are filled."""
+    fields = (first_name, last_name, email, phone, region_id, primary_crop_category)
+    filled = sum(value is not None and str(value).strip() != "" for value in fields)
+    return round(100 * filled / len(fields))

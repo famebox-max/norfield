@@ -2,7 +2,7 @@ from decimal import Decimal
 
 import pytest
 
-from app.trust_score import calculate_trust_score
+from app.trust_score import calculate_profile_completeness, calculate_trust_score
 
 
 def score(**changes):
@@ -83,3 +83,26 @@ def test_only_cancelled_sales_is_rated():
 def test_impossible_input_is_refused(changes):
     with pytest.raises(ValueError):
         score(**changes)
+
+
+PROFILE = {
+    "first_name": "Ada",
+    "last_name": "Test",
+    "email": "ada@example.com",
+    "phone": "+237600000000",
+    "region_id": 1,
+    "primary_crop_category": "Grains",
+}
+
+
+@pytest.mark.parametrize(
+    "changes, percent",
+    [
+        ({}, 100),
+        ({"phone": None}, 83),
+        ({"first_name": "  "}, 83),
+        (dict.fromkeys(PROFILE), 0),
+    ],
+)
+def test_profile_completeness(changes, percent):
+    assert calculate_profile_completeness(**(PROFILE | changes)) == percent
