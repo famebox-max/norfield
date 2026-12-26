@@ -6,14 +6,20 @@ from app.main import app
 from app.routers import farms as farms_router
 
 
-@pytest.fixture()
-def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> TestClient:
+@pytest.fixture(autouse=True)
+def isolate_farms_data(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     temp_data_file = tmp_path / "farms.json"
     monkeypatch.setattr(farms_router, "DATA_FILE", temp_data_file)
-    return TestClient(app)
+    return temp_data_file
 
 
-def test_create_list_and_score_farm(client: TestClient):
+@pytest.fixture()
+def client() -> TestClient:
+    with TestClient(app) as test_client:
+        yield test_client
+
+
+def test_create_list_and_score_farm(client: TestClient) -> None:
     payload = {
         "name": "North Ridge",
         "location": "Field A",
@@ -36,6 +42,6 @@ def test_create_list_and_score_farm(client: TestClient):
     assert score_resp.json()["quality_score"] == data["quality_score"]
 
 
-def test_quality_score_not_found(client: TestClient):
+def test_quality_score_not_found(client: TestClient) -> None:
     resp = client.get("/farms/999/quality-score")
     assert resp.status_code == 404
