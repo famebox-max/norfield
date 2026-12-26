@@ -137,15 +137,16 @@ class SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(bottom: 12),
         child: Row(
-          children: [
+                    children: [
             Expanded(
                 child: Text(title,
                     style: T.headlineMd(C.onPrimaryContainer))),
-            if (trailing != null) trailing!,
+            ?trailing,
           ],
         ),
       );
 }
+
 
 /// Top bar for the Dashboard and My Farms screens.
 class FarmerAppBar extends StatelessWidget implements PreferredSizeWidget {

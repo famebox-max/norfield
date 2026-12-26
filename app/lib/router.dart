@@ -14,7 +14,7 @@ Widget _styled(Widget screen) => Theme(data: buildTheme(), child: screen);
 
 final router = GoRouter(
   // To open the app on the dashboard while testing, remove the // below.
-  initialLocation: '/dashboard',
+ 
   routes: [
     GoRoute(path: '/', builder: (context, state) => const StartScreen()),
     GoRoute(

@@ -1,6 +1,5 @@
 // Purpose: Colours and text styles for the Norfield screens.
 import 'package:material_ui/material_ui.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class C {
   static const primary = Color(0xFF3B6D11);
@@ -27,11 +26,10 @@ class C {
 
 /// Text styles matching the Tailwind tokens.
 class T {
-  static TextStyle _head(double s, double h, Color c) => GoogleFonts.faustina(
-      fontSize: s, height: h / s, fontWeight: FontWeight.w500, color: c);
+  static TextStyle _head(double s, double h, Color c) =>
+      TextStyle(fontSize: s, height: h / s, fontWeight: FontWeight.w500, color: c);
   static TextStyle _sans(double s, double h, Color c, FontWeight w) =>
-      GoogleFonts.instrumentSans(
-          fontSize: s, height: h / s, fontWeight: w, color: c);
+      TextStyle(fontSize: s, height: h / s, fontWeight: w, color: c);
 
   static TextStyle headlineLg([Color c = C.onSurface]) => _head(24, 30, c);
   static TextStyle headlineMd([Color c = C.onSurface]) => _head(20, 26, c);
@@ -48,7 +46,7 @@ class T {
   static TextStyle small([Color c = C.muted]) =>
       _sans(12, 16, c, FontWeight.w400);
   static TextStyle mono([Color c = C.muted]) =>
-      GoogleFonts.redHatMono(fontSize: 12, height: 16 / 12, color: c);
+      TextStyle(fontFamily: 'monospace', fontSize: 12, height: 16 / 12, color: c);
 }
 
 ThemeData buildTheme() {
@@ -67,14 +65,12 @@ ThemeData buildTheme() {
       error: C.error,
     ),
     scaffoldBackgroundColor: C.background,
-    textTheme: GoogleFonts.instrumentSansTextTheme(),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         minimumSize: const Size(48, 48),
         padding: const EdgeInsets.symmetric(horizontal: 12),
         shape: shape,
-        textStyle: GoogleFonts.instrumentSans(
-            fontSize: 14, fontWeight: FontWeight.w500),
+        textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
@@ -85,16 +81,14 @@ ThemeData buildTheme() {
         foregroundColor: C.onSurface,
         side: const BorderSide(color: C.outline),
         shape: shape,
-        textStyle: GoogleFonts.instrumentSans(
-            fontSize: 14, fontWeight: FontWeight.w500),
+        textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: C.surface,
       isDense: true,
-      contentPadding:
-          const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
       enabledBorder: border(C.outline),
       focusedBorder: border(C.primary),
       border: border(C.outline),
