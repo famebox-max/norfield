@@ -2,6 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/fake_alerts.dart';
+import '../l10n/app_localizations.dart';
 import '../models/harvest_alert.dart';
 
 class MyAlertsScreen extends StatelessWidget {
@@ -11,26 +12,25 @@ class MyAlertsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
-      appBar: AppBar(title: const Text('My alerts')),
+      appBar: AppBar(title: Text(l10n.alertsTitle)),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          const Text('Get notified when matching harvests are forecast.'),
+          Text(l10n.alertsSubtitle),
           const SizedBox(height: 16),
           if (alerts.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 48),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 48),
               child: Column(
                 children: [
-                  Icon(Icons.notifications_off_outlined, size: 48),
-                  SizedBox(height: 12),
-                  Text('No alerts yet'),
-                  SizedBox(height: 4),
-                  Text(
-                    'Your harvest alerts will appear here.',
-                    textAlign: TextAlign.center,
-                  ),
+                  const Icon(Icons.notifications_off_outlined, size: 48),
+                  const SizedBox(height: 12),
+                  Text(l10n.alertsEmptyTitle),
+                  const SizedBox(height: 4),
+                  Text(l10n.alertsEmptyHint, textAlign: TextAlign.center),
                 ],
               ),
             )
@@ -49,12 +49,13 @@ class _AlertCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final text = Theme.of(context).textTheme;
     final match = alert.match;
     final (status, colour) = switch (alert.status) {
-      AlertStatus.triggered => ('Triggered', const Color(0xFFFAEEDA)),
-      AlertStatus.watching => ('Watching', const Color(0xFFE6F1FB)),
-      AlertStatus.inactive => ('Inactive', const Color(0xFFE8E5DC)),
+      AlertStatus.triggered => (l10n.alertsTriggered, const Color(0xFFFAEEDA)),
+      AlertStatus.watching => (l10n.alertsWatching, const Color(0xFFE6F1FB)),
+      AlertStatus.inactive => (l10n.alertsInactive, const Color(0xFFE8E5DC)),
     };
 
     return Card(
@@ -72,29 +73,33 @@ class _AlertCard extends StatelessWidget {
               runSpacing: 6,
               children: [
                 Chip(label: Text(status), backgroundColor: colour),
-                Chip(label: Text('Quality ${alert.minQuality}+')),
+                Chip(label: Text(l10n.alertsMinQuality(alert.minQuality))),
                 Chip(
                   label: Text(
                     alert.minTrust == null
-                        ? 'Any trust'
-                        : 'Trust ${alert.minTrust}+',
+                        ? l10n.alertsAnyTrust
+                        : l10n.alertsMinTrust('${alert.minTrust}'),
                   ),
                 ),
                 Chip(
                   label: Text(
                     alert.minQuantityKg == null
-                        ? 'Any quantity'
-                        : '${alert.minQuantityKg}+ kg',
+                        ? l10n.alertsAnyQuantity
+                        : l10n.alertsMinQuantity(alert.minQuantityKg!),
                   ),
                 ),
               ],
             ),
             if (match != null) ...[
               const Divider(),
-              Text('Harvest forecast available · ${match.window}'),
+              Text(l10n.alertsForecast(match.window)),
               Text(
-                '${match.farmer} · ${match.town} · '
-                'Quality ${match.quality} · ${match.confidence}% conf.',
+                l10n.alertsMatch(
+                  match.farmer,
+                  match.town,
+                  match.quality,
+                  match.confidence,
+                ),
               ),
             ],
           ],
