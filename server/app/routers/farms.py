@@ -1,12 +1,17 @@
 import json
 from pathlib import Path
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
 
+from app.auth import current_login
 from app.schemas import FarmCreate, FarmOut, QualityScoreOut
 from app.scoring import calculate_quality_score
 
-router = APIRouter(prefix="/farms", tags=["farms"])
+router = APIRouter(
+    prefix="/farms",
+    tags=["farms"],
+    dependencies=[Depends(current_login)],
+)
 
 DATA_FILE = Path(__file__).resolve().parents[2] / "data" / "farms.json"
 
