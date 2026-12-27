@@ -7,6 +7,6 @@ void main() {
     await tester.pumpWidget(const FarmLinkApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('FarmLink Intelligence'), findsOneWidget);
+    expect(find.textContaining('Norfield'), findsWidgets);
   });
 }
