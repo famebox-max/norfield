@@ -1158,6 +1158,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The farmer\'s phone number will appear here once they accept your request.'**
   String get listingSentBody;
+
+  /// No description provided for @marketSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse quality-verified produce directly from local farms.'**
+  String get marketSubtitle;
+
+  /// No description provided for @marketSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search crop, region, or farmer...'**
+  String get marketSearch;
+
+  /// No description provided for @marketAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All produce'**
+  String get marketAll;
+
+  /// No description provided for @marketVegetables.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetables'**
+  String get marketVegetables;
+
+  /// No description provided for @marketRoots.
+  ///
+  /// In en, this message translates to:
+  /// **'Roots & Tubers'**
+  String get marketRoots;
+
+  /// No description provided for @marketFruits.
+  ///
+  /// In en, this message translates to:
+  /// **'Fruits'**
+  String get marketFruits;
+
+  /// No description provided for @marketQuality80.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality 80+'**
+  String get marketQuality80;
+
+  /// No description provided for @marketForecastReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast ready'**
+  String get marketForecastReady;
+
+  /// No description provided for @marketCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 listing found} other{{count} listings found}}'**
+  String marketCount(int count);
+
+  /// No description provided for @marketSortQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort: Quality score'**
+  String get marketSortQuality;
+
+  /// No description provided for @marketSortTrust.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort: Trust score'**
+  String get marketSortTrust;
+
+  /// No description provided for @marketSortPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort: Lowest price'**
+  String get marketSortPrice;
+
+  /// No description provided for @marketHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest: {window} · {percent}% conf.'**
+  String marketHarvest(String window, int percent);
+
+  /// No description provided for @marketSetAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Set alert'**
+  String get marketSetAlert;
+
+  /// No description provided for @marketView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get marketView;
+
+  /// No description provided for @marketEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No listings match your filters'**
+  String get marketEmptyTitle;
+
+  /// No description provided for @marketEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try clearing your search or choosing another category.'**
+  String get marketEmptyHint;
+
+  /// No description provided for @marketClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get marketClear;
+
+  /// No description provided for @marketNavAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'My alerts'**
+  String get marketNavAlerts;
+
+  /// No description provided for @marketNavNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get marketNavNotifications;
 }
 
 class _AppLocalizationsDelegate

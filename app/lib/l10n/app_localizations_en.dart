@@ -651,4 +651,76 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get listingSentBody =>
       'The farmer\'s phone number will appear here once they accept your request.';
+
+  @override
+  String get marketSubtitle =>
+      'Browse quality-verified produce directly from local farms.';
+
+  @override
+  String get marketSearch => 'Search crop, region, or farmer...';
+
+  @override
+  String get marketAll => 'All produce';
+
+  @override
+  String get marketVegetables => 'Vegetables';
+
+  @override
+  String get marketRoots => 'Roots & Tubers';
+
+  @override
+  String get marketFruits => 'Fruits';
+
+  @override
+  String get marketQuality80 => 'Quality 80+';
+
+  @override
+  String get marketForecastReady => 'Forecast ready';
+
+  @override
+  String marketCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count listings found',
+      one: '1 listing found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get marketSortQuality => 'Sort: Quality score';
+
+  @override
+  String get marketSortTrust => 'Sort: Trust score';
+
+  @override
+  String get marketSortPrice => 'Sort: Lowest price';
+
+  @override
+  String marketHarvest(String window, int percent) {
+    return 'Harvest: $window · $percent% conf.';
+  }
+
+  @override
+  String get marketSetAlert => 'Set alert';
+
+  @override
+  String get marketView => 'View';
+
+  @override
+  String get marketEmptyTitle => 'No listings match your filters';
+
+  @override
+  String get marketEmptyHint =>
+      'Try clearing your search or choosing another category.';
+
+  @override
+  String get marketClear => 'Clear filters';
+
+  @override
+  String get marketNavAlerts => 'My alerts';
+
+  @override
+  String get marketNavNotifications => 'Notifications';
 }

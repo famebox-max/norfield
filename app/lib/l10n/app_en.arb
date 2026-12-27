@@ -471,5 +471,42 @@
       }
     }
   },
-  "listingSentBody": "The farmer's phone number will appear here once they accept your request."
+  "listingSentBody": "The farmer's phone number will appear here once they accept your request.",
+  "marketSubtitle": "Browse quality-verified produce directly from local farms.",
+  "marketSearch": "Search crop, region, or farmer...",
+  "marketAll": "All produce",
+  "marketVegetables": "Vegetables",
+  "marketRoots": "Roots & Tubers",
+  "marketFruits": "Fruits",
+  "marketQuality80": "Quality 80+",
+  "marketForecastReady": "Forecast ready",
+  "marketCount": "{count, plural, =1{1 listing found} other{{count} listings found}}",
+  "@marketCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "marketSortQuality": "Sort: Quality score",
+  "marketSortTrust": "Sort: Trust score",
+  "marketSortPrice": "Sort: Lowest price",
+  "marketHarvest": "Harvest: {window} · {percent}% conf.",
+  "@marketHarvest": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "marketSetAlert": "Set alert",
+  "marketView": "View",
+  "marketEmptyTitle": "No listings match your filters",
+  "marketEmptyHint": "Try clearing your search or choosing another category.",
+  "marketClear": "Clear filters",
+  "marketNavAlerts": "My alerts",
+  "marketNavNotifications": "Notifications"
 }

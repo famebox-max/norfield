@@ -85,7 +85,8 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           tooltip: l10n.listingBack,
-          onPressed: () => context.go('/'),
+          onPressed: () =>
+              context.canPop() ? context.pop() : context.go('/marketplace'),
         ),
         title: Text(l10n.listingTitle, style: kHeading),
         actions: [
@@ -120,7 +121,8 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
               children: [
                 _pill(l10n.listingQualityPill(item.quality), kPrimaryLight),
                 _pill(l10n.listingTrustPill(item.trust), kBlueLight),
-                _pill(l10n.listingForecastPill, _amberBox),
+                if (item.hasForecast)
+                  _pill(l10n.listingForecastPill, _amberBox),
                 _pill(l10n.listingFarmVerified, kBackground),
               ],
             ),
@@ -178,20 +180,22 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
               ),
               Text(l10n.listingQualitySource, style: kSmall),
             ]),
-            _section(l10n.listingForecastTitle),
-            _card(color: _amberBox, [
-              Text(l10n.listingWindow, style: kSmall),
-              Text(item.window, style: kHeading),
-              Text(
-                l10n.listingConfidence(item.confidence),
-                style: const TextStyle(color: _amber),
-              ),
-              const Divider(),
-              _row(l10n.listingDaysLeft, l10n.listingDays(item.daysLeft)),
-              _row(l10n.listingDataPoints, l10n.listingLogs(item.logs)),
-              _row(l10n.listingAlerted, l10n.listingBuyers(item.buyersAlerted)),
-              Text(l10n.listingGenerated(item.forecastDays), style: kSmall),
-            ]),
+            if (item.hasForecast) ...[
+              _section(l10n.listingForecastTitle),
+              _card(color: _amberBox, [
+                Text(l10n.listingWindow, style: kSmall),
+                Text(item.window, style: kHeading),
+                Text(
+                  l10n.listingConfidence(item.confidence),
+                  style: const TextStyle(color: _amber),
+                ),
+                const Divider(),
+                _row(l10n.listingDaysLeft, l10n.listingDays(item.daysLeft)),
+                _row(l10n.listingDataPoints, l10n.listingLogs(item.logs)),
+                _row(l10n.listingAlerted, l10n.listingBuyers(item.buyersAlerted)),
+                Text(l10n.listingGenerated(item.forecastDays), style: kSmall),
+              ]),
+            ],
             _section(l10n.listingAboutTitle),
             _card([
               Text(item.farmer, style: kHeading),

@@ -2,12 +2,14 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'data/fake_listing_data.dart';
 import 'screens/login_screen.dart';
 import 'screens/register_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/farm_form_screen.dart';
 import 'screens/forecast_screen.dart';
 import 'screens/listing_detail_screen.dart';
+import 'screens/marketplace_screen.dart';
 import 'screens/my_farms_screen.dart';
 import 'screens/rate_farmer_screen.dart';
 import 'screens/record_delivery_screen.dart';
@@ -55,7 +57,13 @@ final router = GoRouter(
     ),
     GoRoute(
       path: '/listing',
-      builder: (context, state) => const ListingDetailScreen(),
+      builder: (context, state) => ListingDetailScreen(
+        listing: state.extra as Listing? ?? fakeListing,
+      ),
+    ),
+    GoRoute(
+      path: '/marketplace',
+      builder: (context, state) => const MarketplaceScreen(),
     ),
   ],
 );
