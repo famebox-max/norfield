@@ -406,7 +406,7 @@
   "listingLogs": "{count} logs",
   "@listingLogs": {
     "placeholders": {
-        "count": {
+      "count": {
         "type": "int"
       }
     }
@@ -429,7 +429,6 @@
       }
     }
   },
-
   "listingAlerted": "Alerted",
   "listingBuyers": "{count} buyers",
   "@listingBuyers": {
@@ -528,10 +527,6 @@
   "marketClear": "Clear filters",
   "marketNavAlerts": "My alerts",
   "marketNavNotifications": "Notifications",
-  "listingCompletion": "Order completion (40%)",
-  "listingOnTime": "On-time delivery (30%)",
-  "listingRatings": "Buyer ratings (20%)",
-  "listingProfileComplete": "Profile completeness (10%)",
   "myAlerts": "My alerts",
   "accountMenu": "Account menu",
   "welcomePage": "Welcome page",
@@ -539,5 +534,63 @@
   "emptyTitle": "No notifications yet",
   "emptyHint": "Set a harvest alert and matches will appear here.",
   "emptyFilterTitle": "Nothing in this filter",
-  "emptyFilterHint": "Choose All to see your other notifications."
+  "emptyFilterHint": "Choose All to see your other notifications.",
+  "alertsTitle": "My alerts",
+  "alertsSubtitle": "Get notified when matching harvests are forecast.",
+  "alertsEmptyTitle": "No alerts yet",
+  "alertsEmptyHint": "Your harvest alerts will appear here.",
+  "alertsTriggered": "Triggered",
+  "alertsWatching": "Watching",
+  "alertsInactive": "Inactive",
+  "alertsMinQuality": "Quality {score}+",
+  "@alertsMinQuality": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "alertsMinTrust": "Trust {score}+",
+  "@alertsMinTrust": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsAnyTrust": "Any trust",
+  "alertsMinQuantity": "{kg}+ kg",
+  "@alertsMinQuantity": {
+    "placeholders": {
+      "kg": {
+        "type": "int"
+      }
+    }
+  },
+  "alertsAnyQuantity": "Any quantity",
+  "alertsForecast": "Harvest forecast available · {window}",
+  "@alertsForecast": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsMatch": "{farmer} · {town} · Quality {quality} · {confidence}% conf.",
+  "@alertsMatch": {
+    "placeholders": {
+      "farmer": {
+        "type": "String"
+      },
+      "town": {
+        "type": "String"
+      },
+      "quality": {
+        "type": "int"
+      },
+      "confidence": {
+        "type": "int"
+      }
+    }
+  }
 }

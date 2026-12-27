@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
@@ -77,7 +77,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -85,7 +86,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -1374,6 +1377,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose All to see your other notifications.'**
   String get emptyFilterHint;
+
+  /// No description provided for @alertsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My alerts'**
+  String get alertsTitle;
+
+  /// No description provided for @alertsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get notified when matching harvests are forecast.'**
+  String get alertsSubtitle;
+
+  /// No description provided for @alertsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No alerts yet'**
+  String get alertsEmptyTitle;
+
+  /// No description provided for @alertsEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your harvest alerts will appear here.'**
+  String get alertsEmptyHint;
+
+  /// No description provided for @alertsTriggered.
+  ///
+  /// In en, this message translates to:
+  /// **'Triggered'**
+  String get alertsTriggered;
+
+  /// No description provided for @alertsWatching.
+  ///
+  /// In en, this message translates to:
+  /// **'Watching'**
+  String get alertsWatching;
+
+  /// No description provided for @alertsInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get alertsInactive;
+
+  /// No description provided for @alertsMinQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality {score}+'**
+  String alertsMinQuality(int score);
+
+  /// No description provided for @alertsMinTrust.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust {score}+'**
+  String alertsMinTrust(String score);
+
+  /// No description provided for @alertsAnyTrust.
+  ///
+  /// In en, this message translates to:
+  /// **'Any trust'**
+  String get alertsAnyTrust;
+
+  /// No description provided for @alertsMinQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'{kg}+ kg'**
+  String alertsMinQuantity(int kg);
+
+  /// No description provided for @alertsAnyQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Any quantity'**
+  String get alertsAnyQuantity;
+
+  /// No description provided for @alertsForecast.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest forecast available · {window}'**
+  String alertsForecast(String window);
+
+  /// No description provided for @alertsMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'{farmer} · {town} · Quality {quality} · {confidence}% conf.'**
+  String alertsMatch(String farmer, String town, int quality, int confidence);
 }
 
 class _AppLocalizationsDelegate
