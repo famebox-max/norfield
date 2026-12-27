@@ -2,6 +2,8 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'screens/login_screen.dart';
+import 'screens/register_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/farm_form_screen.dart';
 import 'screens/forecast_screen.dart';
@@ -13,9 +15,10 @@ import 'theme/norfield_theme.dart';
 Widget _styled(Widget screen) => Theme(data: buildTheme(), child: screen);
 
 final router = GoRouter(
-  // To open the app on the dashboard while testing, remove the // below.
- 
+  initialLocation: '/login',
   routes: [
+    GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
+    GoRoute(path: '/register', builder: (context, state) => const RegisterScreen()),
     GoRoute(path: '/', builder: (context, state) => const StartScreen()),
     GoRoute(
       path: '/dashboard',
