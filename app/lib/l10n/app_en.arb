@@ -1,7 +1,7 @@
 {
   "@@comment": "Purpose: All English text shown in the app.",
   "@@locale": "en",
-  "appTitle": "FarmLink Intelligence",
+  "appTitle": "Norfield",
   "loginTitle": "Log in to Norfield",
   "email": "Email address",
   "invalidEmail": "Enter a valid email",
