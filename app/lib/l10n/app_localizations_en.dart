@@ -452,4 +452,203 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get marketplace => 'Marketplace';
+
+  @override
+  String get listingTitle => 'Listing detail';
+
+  @override
+  String get listingBack => 'Back';
+
+  @override
+  String get listingSetAlert => 'Set price or harvest alert';
+
+  @override
+  String get listingProfile => 'Farmer profile';
+
+  @override
+  String listingHeading(String crop, int kg) {
+    return '$crop · $kg kg';
+  }
+
+  @override
+  String listingListed(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Listed $days days ago',
+      one: 'Listed 1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listingQualityPill(int score) {
+    return 'Quality $score';
+  }
+
+  @override
+  String listingTrustPill(String trust) {
+    return 'Trust $trust';
+  }
+
+  @override
+  String get listingForecastPill => 'Forecast';
+
+  @override
+  String get listingFarmVerified => 'Farm verified';
+
+  @override
+  String listingPrice(String price) {
+    return '$price XAF / kg';
+  }
+
+  @override
+  String listingStock(int kg, int min) {
+    return '$kg kg available · Min. order $min kg';
+  }
+
+  @override
+  String get listingInStock => 'In stock';
+
+  @override
+  String listingPhoto(String crop) {
+    return 'Photo of $crop';
+  }
+
+  @override
+  String get listingQualityTitle => 'Farm quality score';
+
+  @override
+  String listingOutOf(int score) {
+    return '$score out of 100';
+  }
+
+  @override
+  String listingUpdated(int minutes) {
+    return 'Last updated $minutes minutes ago';
+  }
+
+  @override
+  String get listingGood => 'Good';
+
+  @override
+  String get listingFair => 'Fair';
+
+  @override
+  String get listingSoil => 'Soil moisture';
+
+  @override
+  String get listingTemperature => 'Temperature';
+
+  @override
+  String get listingHumidity => 'Humidity';
+
+  @override
+  String get listingSunlight => 'Sunlight';
+
+  @override
+  String get listingTrend => '14-day quality trend';
+
+  @override
+  String get listingQualitySource =>
+      'Computed from verified farm condition logs.';
+
+  @override
+  String get listingForecastTitle => 'Harvest forecast';
+
+  @override
+  String get listingWindow => 'Predicted harvest window';
+
+  @override
+  String listingConfidence(int percent) {
+    return '$percent% confidence';
+  }
+
+  @override
+  String get listingDaysLeft => 'Days left';
+
+  @override
+  String listingDays(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get listingDataPoints => 'Data points';
+
+  @override
+  String listingLogs(int count) {
+    return '$count logs';
+  }
+
+  @override
+  String get listingAlerted => 'Alerted';
+
+  @override
+  String listingBuyers(int count) {
+    return '$count buyers';
+  }
+
+  @override
+  String listingGenerated(int days) {
+    return 'Generated after $days days of farm data.';
+  }
+
+  @override
+  String get listingAboutTitle => 'About the farmer';
+
+  @override
+  String listingMember(String town, String region, String date) {
+    return '$town, $region · Member since $date';
+  }
+
+  @override
+  String listingSales(int count) {
+    return '$count sales';
+  }
+
+  @override
+  String get listingCompletion => 'Order completion (35%)';
+
+  @override
+  String get listingOnTime => 'On-time delivery (25%)';
+
+  @override
+  String get listingRatings => 'Buyer ratings (30%)';
+
+  @override
+  String get listingProfileComplete => 'Profile completeness (10%)';
+
+  @override
+  String get listingContact => 'Contact farmer';
+
+  @override
+  String get listingPreOrderAlert => 'Register pre-order alert';
+
+  @override
+  String get listingRequestType => 'Request type';
+
+  @override
+  String get listingEnquiry => 'General enquiry';
+
+  @override
+  String get listingPreOrder => 'Pre-order reservation';
+
+  @override
+  String get listingMessage => 'Message (optional)';
+
+  @override
+  String get listingMessageHint =>
+      'Ask about delivery, packaging, or volume...';
+
+  @override
+  String get listingSend => 'Send request';
+
+  @override
+  String listingSentTitle(String farmer) {
+    return 'Request sent to $farmer';
+  }
+
+  @override
+  String get listingSentBody =>
+      'The farmer\'s phone number will appear here once they accept your request.';
 }

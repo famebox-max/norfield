@@ -288,5 +288,188 @@
     }
   },
   "backToMarketplace": "Back to marketplace",
-  "marketplace": "Marketplace"
+  "marketplace": "Marketplace",
+  "listingTitle": "Listing detail",
+  "listingBack": "Back",
+  "listingSetAlert": "Set price or harvest alert",
+  "listingProfile": "Farmer profile",
+  "listingHeading": "{crop} · {kg} kg",
+  "@listingHeading": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "kg": {
+        "type": "int"
+      }
+    }
+  },
+  "listingListed": "{days, plural, =1{Listed 1 day ago} other{Listed {days} days ago}}",
+  "@listingListed": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "listingQualityPill": "Quality {score}",
+  "@listingQualityPill": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "listingTrustPill": "Trust {trust}",
+  "@listingTrustPill": {
+    "placeholders": {
+      "trust": {
+        "type": "String"
+      }
+    }
+  },
+  "listingForecastPill": "Forecast",
+  "listingFarmVerified": "Farm verified",
+  "listingPrice": "{price} XAF / kg",
+  "@listingPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "listingStock": "{kg} kg available · Min. order {min} kg",
+  "@listingStock": {
+    "placeholders": {
+      "kg": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "listingInStock": "In stock",
+  "listingPhoto": "Photo of {crop}",
+  "@listingPhoto": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "listingQualityTitle": "Farm quality score",
+  "listingOutOf": "{score} out of 100",
+  "@listingOutOf": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "listingUpdated": "Last updated {minutes} minutes ago",
+  "@listingUpdated": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "listingGood": "Good",
+  "listingFair": "Fair",
+  "listingSoil": "Soil moisture",
+  "listingTemperature": "Temperature",
+  "listingHumidity": "Humidity",
+  "listingSunlight": "Sunlight",
+  "listingTrend": "14-day quality trend",
+  "listingQualitySource": "Computed from verified farm condition logs.",
+  "listingForecastTitle": "Harvest forecast",
+  "listingWindow": "Predicted harvest window",
+  "listingConfidence": "{percent}% confidence",
+  "@listingConfidence": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "listingDaysLeft": "Days left",
+  "listingDays": "{days} days",
+  "@listingDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "listingDataPoints": "Data points",
+  "listingLogs": "{count} logs",
+  "@listingLogs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listingAlerted": "Alerted",
+  "listingBuyers": "{count} buyers",
+  "@listingBuyers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listingGenerated": "Generated after {days} days of farm data.",
+  "@listingGenerated": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "listingAboutTitle": "About the farmer",
+  "listingMember": "{town}, {region} · Member since {date}",
+  "@listingMember": {
+    "placeholders": {
+      "town": {
+        "type": "String"
+      },
+      "region": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "listingSales": "{count} sales",
+  "@listingSales": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listingCompletion": "Order completion (35%)",
+  "listingOnTime": "On-time delivery (25%)",
+  "listingRatings": "Buyer ratings (30%)",
+  "listingProfileComplete": "Profile completeness (10%)",
+  "listingContact": "Contact farmer",
+  "listingPreOrderAlert": "Register pre-order alert",
+  "listingRequestType": "Request type",
+  "listingEnquiry": "General enquiry",
+  "listingPreOrder": "Pre-order reservation",
+  "listingMessage": "Message (optional)",
+  "listingMessageHint": "Ask about delivery, packaging, or volume...",
+  "listingSend": "Send request",
+  "listingSentTitle": "Request sent to {farmer}",
+  "@listingSentTitle": {
+    "placeholders": {
+      "farmer": {
+        "type": "String"
+      }
+    }
+  },
+  "listingSentBody": "The farmer's phone number will appear here once they accept your request."
 }

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
@@ -77,8 +77,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -86,9 +85,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -849,6 +846,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Marketplace'**
   String get marketplace;
+
+  /// No description provided for @listingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing detail'**
+  String get listingTitle;
+
+  /// No description provided for @listingBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get listingBack;
+
+  /// No description provided for @listingSetAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Set price or harvest alert'**
+  String get listingSetAlert;
+
+  /// No description provided for @listingProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer profile'**
+  String get listingProfile;
+
+  /// No description provided for @listingHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} · {kg} kg'**
+  String listingHeading(String crop, int kg);
+
+  /// No description provided for @listingListed.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Listed 1 day ago} other{Listed {days} days ago}}'**
+  String listingListed(int days);
+
+  /// No description provided for @listingQualityPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality {score}'**
+  String listingQualityPill(int score);
+
+  /// No description provided for @listingTrustPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust {trust}'**
+  String listingTrustPill(String trust);
+
+  /// No description provided for @listingForecastPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast'**
+  String get listingForecastPill;
+
+  /// No description provided for @listingFarmVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm verified'**
+  String get listingFarmVerified;
+
+  /// No description provided for @listingPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} XAF / kg'**
+  String listingPrice(String price);
+
+  /// No description provided for @listingStock.
+  ///
+  /// In en, this message translates to:
+  /// **'{kg} kg available · Min. order {min} kg'**
+  String listingStock(int kg, int min);
+
+  /// No description provided for @listingInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'In stock'**
+  String get listingInStock;
+
+  /// No description provided for @listingPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of {crop}'**
+  String listingPhoto(String crop);
+
+  /// No description provided for @listingQualityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm quality score'**
+  String get listingQualityTitle;
+
+  /// No description provided for @listingOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} out of 100'**
+  String listingOutOf(int score);
+
+  /// No description provided for @listingUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated {minutes} minutes ago'**
+  String listingUpdated(int minutes);
+
+  /// No description provided for @listingGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get listingGood;
+
+  /// No description provided for @listingFair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get listingFair;
+
+  /// No description provided for @listingSoil.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil moisture'**
+  String get listingSoil;
+
+  /// No description provided for @listingTemperature.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature'**
+  String get listingTemperature;
+
+  /// No description provided for @listingHumidity.
+  ///
+  /// In en, this message translates to:
+  /// **'Humidity'**
+  String get listingHumidity;
+
+  /// No description provided for @listingSunlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunlight'**
+  String get listingSunlight;
+
+  /// No description provided for @listingTrend.
+  ///
+  /// In en, this message translates to:
+  /// **'14-day quality trend'**
+  String get listingTrend;
+
+  /// No description provided for @listingQualitySource.
+  ///
+  /// In en, this message translates to:
+  /// **'Computed from verified farm condition logs.'**
+  String get listingQualitySource;
+
+  /// No description provided for @listingForecastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest forecast'**
+  String get listingForecastTitle;
+
+  /// No description provided for @listingWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Predicted harvest window'**
+  String get listingWindow;
+
+  /// No description provided for @listingConfidence.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% confidence'**
+  String listingConfidence(int percent);
+
+  /// No description provided for @listingDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Days left'**
+  String get listingDaysLeft;
+
+  /// No description provided for @listingDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String listingDays(int days);
+
+  /// No description provided for @listingDataPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Data points'**
+  String get listingDataPoints;
+
+  /// No description provided for @listingLogs.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} logs'**
+  String listingLogs(int count);
+
+  /// No description provided for @listingAlerted.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerted'**
+  String get listingAlerted;
+
+  /// No description provided for @listingBuyers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} buyers'**
+  String listingBuyers(int count);
+
+  /// No description provided for @listingGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated after {days} days of farm data.'**
+  String listingGenerated(int days);
+
+  /// No description provided for @listingAboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About the farmer'**
+  String get listingAboutTitle;
+
+  /// No description provided for @listingMember.
+  ///
+  /// In en, this message translates to:
+  /// **'{town}, {region} · Member since {date}'**
+  String listingMember(String town, String region, String date);
+
+  /// No description provided for @listingSales.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sales'**
+  String listingSales(int count);
+
+  /// No description provided for @listingCompletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Order completion (35%)'**
+  String get listingCompletion;
+
+  /// No description provided for @listingOnTime.
+  ///
+  /// In en, this message translates to:
+  /// **'On-time delivery (25%)'**
+  String get listingOnTime;
+
+  /// No description provided for @listingRatings.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyer ratings (30%)'**
+  String get listingRatings;
+
+  /// No description provided for @listingProfileComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile completeness (10%)'**
+  String get listingProfileComplete;
+
+  /// No description provided for @listingContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact farmer'**
+  String get listingContact;
+
+  /// No description provided for @listingPreOrderAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Register pre-order alert'**
+  String get listingPreOrderAlert;
+
+  /// No description provided for @listingRequestType.
+  ///
+  /// In en, this message translates to:
+  /// **'Request type'**
+  String get listingRequestType;
+
+  /// No description provided for @listingEnquiry.
+  ///
+  /// In en, this message translates to:
+  /// **'General enquiry'**
+  String get listingEnquiry;
+
+  /// No description provided for @listingPreOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-order reservation'**
+  String get listingPreOrder;
+
+  /// No description provided for @listingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message (optional)'**
+  String get listingMessage;
+
+  /// No description provided for @listingMessageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about delivery, packaging, or volume...'**
+  String get listingMessageHint;
+
+  /// No description provided for @listingSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get listingSend;
+
+  /// No description provided for @listingSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent to {farmer}'**
+  String listingSentTitle(String farmer);
+
+  /// No description provided for @listingSentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The farmer\'s phone number will appear here once they accept your request.'**
+  String get listingSentBody;
 }
 
 class _AppLocalizationsDelegate
