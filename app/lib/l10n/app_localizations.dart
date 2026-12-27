@@ -1039,6 +1039,54 @@ abstract class AppLocalizations {
   /// **'{count} logs'**
   String listingLogs(int count);
 
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest alerts, pre-order matches, and platform updates.'**
+  String get notificationsSubtitle;
+
+  /// No description provided for @markAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get markAllRead;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @filterUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get filterUnread;
+
+  /// No description provided for @filterHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest alerts'**
+  String get filterHarvest;
+
+  /// No description provided for @filterSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get filterSystem;
+
+  /// No description provided for @filterCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} ({count})'**
+  String filterCount(String label, int count);
+
   /// No description provided for @listingAlerted.
   ///
   /// In en, this message translates to:
@@ -1078,19 +1126,19 @@ abstract class AppLocalizations {
   /// No description provided for @listingCompletion.
   ///
   /// In en, this message translates to:
-  /// **'Order completion (35%)'**
+  /// **'Order completion (40%)'**
   String get listingCompletion;
 
   /// No description provided for @listingOnTime.
   ///
   /// In en, this message translates to:
-  /// **'On-time delivery (25%)'**
+  /// **'On-time delivery (30%)'**
   String get listingOnTime;
 
   /// No description provided for @listingRatings.
   ///
   /// In en, this message translates to:
-  /// **'Buyer ratings (30%)'**
+  /// **'Buyer ratings (20%)'**
   String get listingRatings;
 
   /// No description provided for @listingProfileComplete.
@@ -1278,6 +1326,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notifications'**
   String get marketNavNotifications;
+
+  /// No description provided for @myAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'My alerts'**
+  String get myAlerts;
+
+  /// No description provided for @accountMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Account menu'**
+  String get accountMenu;
+
+  /// No description provided for @welcomePage.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome page'**
+  String get welcomePage;
+
+  /// No description provided for @logOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get logOut;
+
+  /// No description provided for @emptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
+  String get emptyTitle;
+
+  /// No description provided for @emptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a harvest alert and matches will appear here.'**
+  String get emptyHint;
+
+  /// No description provided for @emptyFilterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in this filter'**
+  String get emptyFilterTitle;
+
+  /// No description provided for @emptyFilterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose All to see your other notifications.'**
+  String get emptyFilterHint;
 }
 
 class _AppLocalizationsDelegate

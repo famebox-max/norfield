@@ -406,11 +406,30 @@
   "listingLogs": "{count} logs",
   "@listingLogs": {
     "placeholders": {
+        "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsTitle": "Notifications",
+  "notificationsSubtitle": "Harvest alerts, pre-order matches, and platform updates.",
+  "markAllRead": "Mark all read",
+  "filterAll": "All",
+  "filterUnread": "Unread",
+  "filterHarvest": "Harvest alerts",
+  "filterSystem": "System",
+  "filterCount": "{label} ({count})",
+  "@filterCount": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
       "count": {
         "type": "int"
       }
     }
   },
+
   "listingAlerted": "Alerted",
   "listingBuyers": "{count} buyers",
   "@listingBuyers": {
@@ -451,9 +470,9 @@
       }
     }
   },
-  "listingCompletion": "Order completion (35%)",
-  "listingOnTime": "On-time delivery (25%)",
-  "listingRatings": "Buyer ratings (30%)",
+  "listingCompletion": "Order completion (40%)",
+  "listingOnTime": "On-time delivery (30%)",
+  "listingRatings": "Buyer ratings (20%)",
   "listingProfileComplete": "Profile completeness (10%)",
   "listingContact": "Contact farmer",
   "listingPreOrderAlert": "Register pre-order alert",
@@ -508,5 +527,17 @@
   "marketEmptyHint": "Try clearing your search or choosing another category.",
   "marketClear": "Clear filters",
   "marketNavAlerts": "My alerts",
-  "marketNavNotifications": "Notifications"
+  "marketNavNotifications": "Notifications",
+  "listingCompletion": "Order completion (40%)",
+  "listingOnTime": "On-time delivery (30%)",
+  "listingRatings": "Buyer ratings (20%)",
+  "listingProfileComplete": "Profile completeness (10%)",
+  "myAlerts": "My alerts",
+  "accountMenu": "Account menu",
+  "welcomePage": "Welcome page",
+  "logOut": "Log out",
+  "emptyTitle": "No notifications yet",
+  "emptyHint": "Set a harvest alert and matches will appear here.",
+  "emptyFilterTitle": "Nothing in this filter",
+  "emptyFilterHint": "Choose All to see your other notifications."
 }

@@ -1,4 +1,6 @@
-// Purpose: Fake data for the Listing detail screen. The server will replace it.
+  // Percentage achieved on each trust score factor. Weights (database design 7.1):
+  // order completion 40%, on-time delivery 30%, buyer ratings 20%,
+  // profile completeness 10%.
 class Reading {
   const Reading(this.value, {required this.good});
 

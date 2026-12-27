@@ -1,7 +1,6 @@
 // Purpose: List of the app screens and their addresses.
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
 import 'data/fake_listing_data.dart';
 import 'screens/login_screen.dart';
 import 'screens/register_screen.dart';
@@ -11,6 +10,7 @@ import 'screens/forecast_screen.dart';
 import 'screens/listing_detail_screen.dart';
 import 'screens/marketplace_screen.dart';
 import 'screens/my_farms_screen.dart';
+import 'screens/notifications_screen.dart';
 import 'screens/rate_farmer_screen.dart';
 import 'screens/record_delivery_screen.dart';
 import 'screens/record_sale_screen.dart';
@@ -64,6 +64,10 @@ final router = GoRouter(
     GoRoute(
       path: '/marketplace',
       builder: (context, state) => const MarketplaceScreen(),
+          ),
+    GoRoute(
+      path: '/notifications',
+      builder: (context, state) => const NotificationsScreen(),
     ),
   ],
 );
