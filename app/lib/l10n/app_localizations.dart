@@ -850,6 +850,534 @@ abstract class AppLocalizations {
   /// **'Marketplace'**
   String get marketplace;
 
+  /// No description provided for @listingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing detail'**
+  String get listingTitle;
+
+  /// No description provided for @listingBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get listingBack;
+
+  /// No description provided for @listingSetAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Set price or harvest alert'**
+  String get listingSetAlert;
+
+  /// No description provided for @listingProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer profile'**
+  String get listingProfile;
+
+  /// No description provided for @listingHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} · {kg} kg'**
+  String listingHeading(String crop, int kg);
+
+  /// No description provided for @listingListed.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Listed 1 day ago} other{Listed {days} days ago}}'**
+  String listingListed(int days);
+
+  /// No description provided for @listingQualityPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality {score}'**
+  String listingQualityPill(int score);
+
+  /// No description provided for @listingTrustPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust {trust}'**
+  String listingTrustPill(String trust);
+
+  /// No description provided for @listingForecastPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast'**
+  String get listingForecastPill;
+
+  /// No description provided for @listingFarmVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm verified'**
+  String get listingFarmVerified;
+
+  /// No description provided for @listingPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} XAF / kg'**
+  String listingPrice(String price);
+
+  /// No description provided for @listingStock.
+  ///
+  /// In en, this message translates to:
+  /// **'{kg} kg available · Min. order {min} kg'**
+  String listingStock(int kg, int min);
+
+  /// No description provided for @listingInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'In stock'**
+  String get listingInStock;
+
+  /// No description provided for @listingPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of {crop}'**
+  String listingPhoto(String crop);
+
+  /// No description provided for @listingQualityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm quality score'**
+  String get listingQualityTitle;
+
+  /// No description provided for @listingOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} out of 100'**
+  String listingOutOf(int score);
+
+  /// No description provided for @listingUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated {minutes} minutes ago'**
+  String listingUpdated(int minutes);
+
+  /// No description provided for @listingGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get listingGood;
+
+  /// No description provided for @listingFair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get listingFair;
+
+  /// No description provided for @listingSoil.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil moisture'**
+  String get listingSoil;
+
+  /// No description provided for @listingTemperature.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature'**
+  String get listingTemperature;
+
+  /// No description provided for @listingHumidity.
+  ///
+  /// In en, this message translates to:
+  /// **'Humidity'**
+  String get listingHumidity;
+
+  /// No description provided for @listingSunlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunlight'**
+  String get listingSunlight;
+
+  /// No description provided for @listingTrend.
+  ///
+  /// In en, this message translates to:
+  /// **'14-day quality trend'**
+  String get listingTrend;
+
+  /// No description provided for @listingQualitySource.
+  ///
+  /// In en, this message translates to:
+  /// **'Computed from verified farm condition logs.'**
+  String get listingQualitySource;
+
+  /// No description provided for @listingForecastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest forecast'**
+  String get listingForecastTitle;
+
+  /// No description provided for @listingWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Predicted harvest window'**
+  String get listingWindow;
+
+  /// No description provided for @listingConfidence.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% confidence'**
+  String listingConfidence(int percent);
+
+  /// No description provided for @listingDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Days left'**
+  String get listingDaysLeft;
+
+  /// No description provided for @listingDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String listingDays(int days);
+
+  /// No description provided for @listingDataPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Data points'**
+  String get listingDataPoints;
+
+  /// No description provided for @listingLogs.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} logs'**
+  String listingLogs(int count);
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest alerts, pre-order matches, and platform updates.'**
+  String get notificationsSubtitle;
+
+  /// No description provided for @markAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get markAllRead;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @filterUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get filterUnread;
+
+  /// No description provided for @filterHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest alerts'**
+  String get filterHarvest;
+
+  /// No description provided for @filterSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get filterSystem;
+
+  /// No description provided for @filterCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} ({count})'**
+  String filterCount(String label, int count);
+
+  /// No description provided for @listingAlerted.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerted'**
+  String get listingAlerted;
+
+  /// No description provided for @listingBuyers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} buyers'**
+  String listingBuyers(int count);
+
+  /// No description provided for @listingGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated after {days} days of farm data.'**
+  String listingGenerated(int days);
+
+  /// No description provided for @listingAboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About the farmer'**
+  String get listingAboutTitle;
+
+  /// No description provided for @listingMember.
+  ///
+  /// In en, this message translates to:
+  /// **'{town}, {region} · Member since {date}'**
+  String listingMember(String town, String region, String date);
+
+  /// No description provided for @listingSales.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sales'**
+  String listingSales(int count);
+
+  /// No description provided for @listingCompletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Order completion (40%)'**
+  String get listingCompletion;
+
+  /// No description provided for @listingOnTime.
+  ///
+  /// In en, this message translates to:
+  /// **'On-time delivery (30%)'**
+  String get listingOnTime;
+
+  /// No description provided for @listingRatings.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyer ratings (20%)'**
+  String get listingRatings;
+
+  /// No description provided for @listingProfileComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile completeness (10%)'**
+  String get listingProfileComplete;
+
+  /// No description provided for @listingContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact farmer'**
+  String get listingContact;
+
+  /// No description provided for @listingPreOrderAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Register pre-order alert'**
+  String get listingPreOrderAlert;
+
+  /// No description provided for @listingRequestType.
+  ///
+  /// In en, this message translates to:
+  /// **'Request type'**
+  String get listingRequestType;
+
+  /// No description provided for @listingEnquiry.
+  ///
+  /// In en, this message translates to:
+  /// **'General enquiry'**
+  String get listingEnquiry;
+
+  /// No description provided for @listingPreOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-order reservation'**
+  String get listingPreOrder;
+
+  /// No description provided for @listingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message (optional)'**
+  String get listingMessage;
+
+  /// No description provided for @listingMessageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about delivery, packaging, or volume...'**
+  String get listingMessageHint;
+
+  /// No description provided for @listingSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get listingSend;
+
+  /// No description provided for @listingSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent to {farmer}'**
+  String listingSentTitle(String farmer);
+
+  /// No description provided for @listingSentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The farmer\'s phone number will appear here once they accept your request.'**
+  String get listingSentBody;
+
+  /// No description provided for @marketSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse quality-verified produce directly from local farms.'**
+  String get marketSubtitle;
+
+  /// No description provided for @marketSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search crop, region, or farmer...'**
+  String get marketSearch;
+
+  /// No description provided for @marketAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All produce'**
+  String get marketAll;
+
+  /// No description provided for @marketVegetables.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetables'**
+  String get marketVegetables;
+
+  /// No description provided for @marketRoots.
+  ///
+  /// In en, this message translates to:
+  /// **'Roots & Tubers'**
+  String get marketRoots;
+
+  /// No description provided for @marketFruits.
+  ///
+  /// In en, this message translates to:
+  /// **'Fruits'**
+  String get marketFruits;
+
+  /// No description provided for @marketQuality80.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality 80+'**
+  String get marketQuality80;
+
+  /// No description provided for @marketForecastReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast ready'**
+  String get marketForecastReady;
+
+  /// No description provided for @marketCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 listing found} other{{count} listings found}}'**
+  String marketCount(int count);
+
+  /// No description provided for @marketSortQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort: Quality score'**
+  String get marketSortQuality;
+
+  /// No description provided for @marketSortTrust.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort: Trust score'**
+  String get marketSortTrust;
+
+  /// No description provided for @marketSortPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort: Lowest price'**
+  String get marketSortPrice;
+
+  /// No description provided for @marketHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest: {window} · {percent}% conf.'**
+  String marketHarvest(String window, int percent);
+
+  /// No description provided for @marketSetAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Set alert'**
+  String get marketSetAlert;
+
+  /// No description provided for @marketView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get marketView;
+
+  /// No description provided for @marketEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No listings match your filters'**
+  String get marketEmptyTitle;
+
+  /// No description provided for @marketEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try clearing your search or choosing another category.'**
+  String get marketEmptyHint;
+
+  /// No description provided for @marketClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get marketClear;
+
+  /// No description provided for @marketNavAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'My alerts'**
+  String get marketNavAlerts;
+
+  /// No description provided for @marketNavNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get marketNavNotifications;
+
+  /// No description provided for @myAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'My alerts'**
+  String get myAlerts;
+
+  /// No description provided for @accountMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Account menu'**
+  String get accountMenu;
+
+  /// No description provided for @welcomePage.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome page'**
+  String get welcomePage;
+
+  /// No description provided for @logOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get logOut;
+
+  /// No description provided for @emptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
+  String get emptyTitle;
+
+  /// No description provided for @emptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a harvest alert and matches will appear here.'**
+  String get emptyHint;
+
+  /// No description provided for @emptyFilterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in this filter'**
+  String get emptyFilterTitle;
+
+  /// No description provided for @emptyFilterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose All to see your other notifications.'**
+  String get emptyFilterHint;
+
   /// No description provided for @alertsTitle.
   ///
   /// In en, this message translates to:
@@ -933,102 +1461,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{farmer} · {town} · Quality {quality} · {confidence}% conf.'**
   String alertsMatch(String farmer, String town, int quality, int confidence);
-
-  /// No description provided for @notificationsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Notifications'**
-  String get notificationsTitle;
-
-  /// No description provided for @notificationsSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Harvest alerts, pre-order matches, and platform updates.'**
-  String get notificationsSubtitle;
-
-  /// No description provided for @markAllRead.
-  ///
-  /// In en, this message translates to:
-  /// **'Mark all read'**
-  String get markAllRead;
-
-  /// No description provided for @filterAll.
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get filterAll;
-
-  /// No description provided for @filterUnread.
-  ///
-  /// In en, this message translates to:
-  /// **'Unread'**
-  String get filterUnread;
-
-  /// No description provided for @filterHarvest.
-  ///
-  /// In en, this message translates to:
-  /// **'Harvest alerts'**
-  String get filterHarvest;
-
-  /// No description provided for @filterSystem.
-  ///
-  /// In en, this message translates to:
-  /// **'System'**
-  String get filterSystem;
-
-  /// No description provided for @filterCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{label} ({count})'**
-  String filterCount(String label, int count);
-
-  /// No description provided for @myAlerts.
-  ///
-  /// In en, this message translates to:
-  /// **'My alerts'**
-  String get myAlerts;
-
-  /// No description provided for @accountMenu.
-  ///
-  /// In en, this message translates to:
-  /// **'Account menu'**
-  String get accountMenu;
-
-  /// No description provided for @welcomePage.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome page'**
-  String get welcomePage;
-
-  /// No description provided for @logOut.
-  ///
-  /// In en, this message translates to:
-  /// **'Log out'**
-  String get logOut;
-
-  /// No description provided for @emptyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No notifications yet'**
-  String get emptyTitle;
-
-  /// No description provided for @emptyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Set a harvest alert and matches will appear here.'**
-  String get emptyHint;
-
-  /// No description provided for @emptyFilterTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing in this filter'**
-  String get emptyFilterTitle;
-
-  /// No description provided for @emptyFilterHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose All to see your other notifications.'**
-  String get emptyFilterHint;
 }
 
 class _AppLocalizationsDelegate

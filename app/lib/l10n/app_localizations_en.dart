@@ -454,6 +454,328 @@ class AppLocalizationsEn extends AppLocalizations {
   String get marketplace => 'Marketplace';
 
   @override
+  String get listingTitle => 'Listing detail';
+
+  @override
+  String get listingBack => 'Back';
+
+  @override
+  String get listingSetAlert => 'Set price or harvest alert';
+
+  @override
+  String get listingProfile => 'Farmer profile';
+
+  @override
+  String listingHeading(String crop, int kg) {
+    return '$crop · $kg kg';
+  }
+
+  @override
+  String listingListed(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Listed $days days ago',
+      one: 'Listed 1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listingQualityPill(int score) {
+    return 'Quality $score';
+  }
+
+  @override
+  String listingTrustPill(String trust) {
+    return 'Trust $trust';
+  }
+
+  @override
+  String get listingForecastPill => 'Forecast';
+
+  @override
+  String get listingFarmVerified => 'Farm verified';
+
+  @override
+  String listingPrice(String price) {
+    return '$price XAF / kg';
+  }
+
+  @override
+  String listingStock(int kg, int min) {
+    return '$kg kg available · Min. order $min kg';
+  }
+
+  @override
+  String get listingInStock => 'In stock';
+
+  @override
+  String listingPhoto(String crop) {
+    return 'Photo of $crop';
+  }
+
+  @override
+  String get listingQualityTitle => 'Farm quality score';
+
+  @override
+  String listingOutOf(int score) {
+    return '$score out of 100';
+  }
+
+  @override
+  String listingUpdated(int minutes) {
+    return 'Last updated $minutes minutes ago';
+  }
+
+  @override
+  String get listingGood => 'Good';
+
+  @override
+  String get listingFair => 'Fair';
+
+  @override
+  String get listingSoil => 'Soil moisture';
+
+  @override
+  String get listingTemperature => 'Temperature';
+
+  @override
+  String get listingHumidity => 'Humidity';
+
+  @override
+  String get listingSunlight => 'Sunlight';
+
+  @override
+  String get listingTrend => '14-day quality trend';
+
+  @override
+  String get listingQualitySource =>
+      'Computed from verified farm condition logs.';
+
+  @override
+  String get listingForecastTitle => 'Harvest forecast';
+
+  @override
+  String get listingWindow => 'Predicted harvest window';
+
+  @override
+  String listingConfidence(int percent) {
+    return '$percent% confidence';
+  }
+
+  @override
+  String get listingDaysLeft => 'Days left';
+
+  @override
+  String listingDays(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get listingDataPoints => 'Data points';
+
+  @override
+  String listingLogs(int count) {
+    return '$count logs';
+  }
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsSubtitle =>
+      'Harvest alerts, pre-order matches, and platform updates.';
+
+  @override
+  String get markAllRead => 'Mark all read';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterUnread => 'Unread';
+
+  @override
+  String get filterHarvest => 'Harvest alerts';
+
+  @override
+  String get filterSystem => 'System';
+
+  @override
+  String filterCount(String label, int count) {
+    return '$label ($count)';
+  }
+
+  @override
+  String get listingAlerted => 'Alerted';
+
+  @override
+  String listingBuyers(int count) {
+    return '$count buyers';
+  }
+
+  @override
+  String listingGenerated(int days) {
+    return 'Generated after $days days of farm data.';
+  }
+
+  @override
+  String get listingAboutTitle => 'About the farmer';
+
+  @override
+  String listingMember(String town, String region, String date) {
+    return '$town, $region · Member since $date';
+  }
+
+  @override
+  String listingSales(int count) {
+    return '$count sales';
+  }
+
+  @override
+  String get listingCompletion => 'Order completion (40%)';
+
+  @override
+  String get listingOnTime => 'On-time delivery (30%)';
+
+  @override
+  String get listingRatings => 'Buyer ratings (20%)';
+
+  @override
+  String get listingProfileComplete => 'Profile completeness (10%)';
+
+  @override
+  String get listingContact => 'Contact farmer';
+
+  @override
+  String get listingPreOrderAlert => 'Register pre-order alert';
+
+  @override
+  String get listingRequestType => 'Request type';
+
+  @override
+  String get listingEnquiry => 'General enquiry';
+
+  @override
+  String get listingPreOrder => 'Pre-order reservation';
+
+  @override
+  String get listingMessage => 'Message (optional)';
+
+  @override
+  String get listingMessageHint =>
+      'Ask about delivery, packaging, or volume...';
+
+  @override
+  String get listingSend => 'Send request';
+
+  @override
+  String listingSentTitle(String farmer) {
+    return 'Request sent to $farmer';
+  }
+
+  @override
+  String get listingSentBody =>
+      'The farmer\'s phone number will appear here once they accept your request.';
+
+  @override
+  String get marketSubtitle =>
+      'Browse quality-verified produce directly from local farms.';
+
+  @override
+  String get marketSearch => 'Search crop, region, or farmer...';
+
+  @override
+  String get marketAll => 'All produce';
+
+  @override
+  String get marketVegetables => 'Vegetables';
+
+  @override
+  String get marketRoots => 'Roots & Tubers';
+
+  @override
+  String get marketFruits => 'Fruits';
+
+  @override
+  String get marketQuality80 => 'Quality 80+';
+
+  @override
+  String get marketForecastReady => 'Forecast ready';
+
+  @override
+  String marketCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count listings found',
+      one: '1 listing found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get marketSortQuality => 'Sort: Quality score';
+
+  @override
+  String get marketSortTrust => 'Sort: Trust score';
+
+  @override
+  String get marketSortPrice => 'Sort: Lowest price';
+
+  @override
+  String marketHarvest(String window, int percent) {
+    return 'Harvest: $window · $percent% conf.';
+  }
+
+  @override
+  String get marketSetAlert => 'Set alert';
+
+  @override
+  String get marketView => 'View';
+
+  @override
+  String get marketEmptyTitle => 'No listings match your filters';
+
+  @override
+  String get marketEmptyHint =>
+      'Try clearing your search or choosing another category.';
+
+  @override
+  String get marketClear => 'Clear filters';
+
+  @override
+  String get marketNavAlerts => 'My alerts';
+
+  @override
+  String get marketNavNotifications => 'Notifications';
+
+  @override
+  String get myAlerts => 'My alerts';
+
+  @override
+  String get accountMenu => 'Account menu';
+
+  @override
+  String get welcomePage => 'Welcome page';
+
+  @override
+  String get logOut => 'Log out';
+
+  @override
+  String get emptyTitle => 'No notifications yet';
+
+  @override
+  String get emptyHint => 'Set a harvest alert and matches will appear here.';
+
+  @override
+  String get emptyFilterTitle => 'Nothing in this filter';
+
+  @override
+  String get emptyFilterHint => 'Choose All to see your other notifications.';
+
+  @override
   String get alertsTitle => 'My alerts';
 
   @override
@@ -505,55 +827,4 @@ class AppLocalizationsEn extends AppLocalizations {
   String alertsMatch(String farmer, String town, int quality, int confidence) {
     return '$farmer · $town · Quality $quality · $confidence% conf.';
   }
-
-  @override
-  String get notificationsTitle => 'Notifications';
-
-  @override
-  String get notificationsSubtitle =>
-      'Harvest alerts, pre-order matches, and platform updates.';
-
-  @override
-  String get markAllRead => 'Mark all read';
-
-  @override
-  String get filterAll => 'All';
-
-  @override
-  String get filterUnread => 'Unread';
-
-  @override
-  String get filterHarvest => 'Harvest alerts';
-
-  @override
-  String get filterSystem => 'System';
-
-  @override
-  String filterCount(String label, int count) {
-    return '$label ($count)';
-  }
-
-  @override
-  String get myAlerts => 'My alerts';
-
-  @override
-  String get accountMenu => 'Account menu';
-
-  @override
-  String get welcomePage => 'Welcome page';
-
-  @override
-  String get logOut => 'Log out';
-
-  @override
-  String get emptyTitle => 'No notifications yet';
-
-  @override
-  String get emptyHint => 'Set a harvest alert and matches will appear here.';
-
-  @override
-  String get emptyFilterTitle => 'Nothing in this filter';
-
-  @override
-  String get emptyFilterHint => 'Choose All to see your other notifications.';
 }
