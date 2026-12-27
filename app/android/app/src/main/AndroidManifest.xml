@@ -1,5 +1,6 @@
 <!-- Purpose: Main Android settings: app name, icon, start screen. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="farmlink"
         android:name="${applicationName}"

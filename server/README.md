@@ -23,3 +23,16 @@ With the virtual environment active, inside `server/`:
 ~~~bash
 python -m pytest -v
 ~~~
+
+## Accounts
+
+Addresses start with `/api/v1/auth`: `register`, `login` and `logout` (all POST).
+
+- A login lasts 7 days. `logout` needs `Authorization: Bearer <token>` and answers 204.
+- 5 wrong passwords in a row block that account's login for 15 minutes.
+- `logout` is not yet in the API contract.
+
+**Data is temporary.** `app/store.py` keeps it in memory until Supabase is ready.
+Supabase will also need `users.failed_login_count`, `users.locked_until`
+and a `login_tokens` table (`id`, `user_id`, `token_hash`, `expires_at`,
+`revoked_at`, `created_at`).
