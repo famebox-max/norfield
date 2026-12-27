@@ -454,6 +454,59 @@ class AppLocalizationsEn extends AppLocalizations {
   String get marketplace => 'Marketplace';
 
   @override
+  String get alertsTitle => 'My alerts';
+
+  @override
+  String get alertsSubtitle =>
+      'Get notified when matching harvests are forecast.';
+
+  @override
+  String get alertsEmptyTitle => 'No alerts yet';
+
+  @override
+  String get alertsEmptyHint => 'Your harvest alerts will appear here.';
+
+  @override
+  String get alertsTriggered => 'Triggered';
+
+  @override
+  String get alertsWatching => 'Watching';
+
+  @override
+  String get alertsInactive => 'Inactive';
+
+  @override
+  String alertsMinQuality(int score) {
+    return 'Quality $score+';
+  }
+
+  @override
+  String alertsMinTrust(String score) {
+    return 'Trust $score+';
+  }
+
+  @override
+  String get alertsAnyTrust => 'Any trust';
+
+  @override
+  String alertsMinQuantity(int kg) {
+    return '$kg+ kg';
+  }
+
+  @override
+  String get alertsAnyQuantity => 'Any quantity';
+
+  @override
+  String alertsForecast(String window) {
+    return 'Harvest forecast available · $window';
+  }
+
+  @override
+  String alertsMatch(String farmer, String town, int quality, int confidence) {
+    return '$farmer · $town · Quality $quality · $confidence% conf.';
+  }
+
+  @override
   String get notificationsTitle => 'Notifications';
 
   @override

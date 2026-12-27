@@ -289,6 +289,64 @@
   },
   "backToMarketplace": "Back to marketplace",
   "marketplace": "Marketplace",
+  "alertsTitle": "My alerts",
+  "alertsSubtitle": "Get notified when matching harvests are forecast.",
+  "alertsEmptyTitle": "No alerts yet",
+  "alertsEmptyHint": "Your harvest alerts will appear here.",
+  "alertsTriggered": "Triggered",
+  "alertsWatching": "Watching",
+  "alertsInactive": "Inactive",
+  "alertsMinQuality": "Quality {score}+",
+  "@alertsMinQuality": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "alertsMinTrust": "Trust {score}+",
+  "@alertsMinTrust": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsAnyTrust": "Any trust",
+  "alertsMinQuantity": "{kg}+ kg",
+  "@alertsMinQuantity": {
+    "placeholders": {
+      "kg": {
+        "type": "int"
+      }
+    }
+  },
+  "alertsAnyQuantity": "Any quantity",
+  "alertsForecast": "Harvest forecast available · {window}",
+  "@alertsForecast": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsMatch": "{farmer} · {town} · Quality {quality} · {confidence}% conf.",
+  "@alertsMatch": {
+    "placeholders": {
+      "farmer": {
+        "type": "String"
+      },
+      "town": {
+        "type": "String"
+      },
+      "quality": {
+        "type": "int"
+      },
+      "confidence": {
+        "type": "int"
+      }
+    }
+  },
   "notificationsTitle": "Notifications",
   "notificationsSubtitle": "Harvest alerts, pre-order matches, and platform updates.",
   "markAllRead": "Mark all read",
