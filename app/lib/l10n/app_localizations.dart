@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
@@ -77,7 +77,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -85,7 +86,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -930,6 +933,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{farmer} · {town} · Quality {quality} · {confidence}% conf.'**
   String alertsMatch(String farmer, String town, int quality, int confidence);
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest alerts, pre-order matches, and platform updates.'**
+  String get notificationsSubtitle;
+
+  /// No description provided for @markAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get markAllRead;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @filterUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get filterUnread;
+
+  /// No description provided for @filterHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest alerts'**
+  String get filterHarvest;
+
+  /// No description provided for @filterSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get filterSystem;
+
+  /// No description provided for @filterCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} ({count})'**
+  String filterCount(String label, int count);
+
+  /// No description provided for @myAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'My alerts'**
+  String get myAlerts;
+
+  /// No description provided for @accountMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Account menu'**
+  String get accountMenu;
+
+  /// No description provided for @welcomePage.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome page'**
+  String get welcomePage;
+
+  /// No description provided for @logOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get logOut;
+
+  /// No description provided for @emptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
+  String get emptyTitle;
+
+  /// No description provided for @emptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a harvest alert and matches will appear here.'**
+  String get emptyHint;
+
+  /// No description provided for @emptyFilterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in this filter'**
+  String get emptyFilterTitle;
+
+  /// No description provided for @emptyFilterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose All to see your other notifications.'**
+  String get emptyFilterHint;
 }
 
 class _AppLocalizationsDelegate

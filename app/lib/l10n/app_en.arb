@@ -346,5 +346,31 @@
         "type": "int"
       }
     }
-  }
+  },
+  "notificationsTitle": "Notifications",
+  "notificationsSubtitle": "Harvest alerts, pre-order matches, and platform updates.",
+  "markAllRead": "Mark all read",
+  "filterAll": "All",
+  "filterUnread": "Unread",
+  "filterHarvest": "Harvest alerts",
+  "filterSystem": "System",
+  "filterCount": "{label} ({count})",
+  "@filterCount": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "myAlerts": "My alerts",
+  "accountMenu": "Account menu",
+  "welcomePage": "Welcome page",
+  "logOut": "Log out",
+  "emptyTitle": "No notifications yet",
+  "emptyHint": "Set a harvest alert and matches will appear here.",
+  "emptyFilterTitle": "Nothing in this filter",
+  "emptyFilterHint": "Choose All to see your other notifications."
 }
