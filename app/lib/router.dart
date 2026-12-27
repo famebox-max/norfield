@@ -8,6 +8,7 @@ import 'screens/dashboard_screen.dart';
 import 'screens/farm_form_screen.dart';
 import 'screens/forecast_screen.dart';
 import 'screens/my_farms_screen.dart';
+import 'screens/notifications_screen.dart';
 import 'screens/rate_farmer_screen.dart';
 import 'screens/record_delivery_screen.dart';
 import 'screens/record_sale_screen.dart';
@@ -51,6 +52,10 @@ final router = GoRouter(
     GoRoute(
       path: '/rate-farmer',
       builder: (context, state) => const RateFarmerScreen(),
+    ),
+    GoRoute(
+      path: '/notifications',
+      builder: (context, state) => const NotificationsScreen(),
     ),
   ],
 );
