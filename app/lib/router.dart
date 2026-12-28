@@ -9,6 +9,7 @@ import 'screens/farm_form_screen.dart';
 import 'screens/forecast_screen.dart';
 import 'screens/listing_detail_screen.dart';
 import 'screens/listing_form_screen.dart';
+import 'screens/my_listings_screen.dart';
 import 'screens/marketplace_screen.dart';
 import 'screens/my_alerts_screen.dart';
 import 'screens/my_farms_screen.dart';
@@ -79,7 +80,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: '/my-listings',
-      builder: (context, state) => _styled(const MarketplaceScreen()),
+      builder: (context, state) => _styled(const MyListingsScreen()),
     ),
     GoRoute(
       path: '/marketplace',
@@ -95,4 +96,5 @@ final router = GoRouter(
     ),
   ],
 );
+
 
