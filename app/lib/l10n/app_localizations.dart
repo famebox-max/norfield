@@ -874,6 +874,66 @@ abstract class AppLocalizations {
   /// **'Farmer profile'**
   String get listingProfile;
 
+  /// No description provided for @navDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get navDashboard;
+
+  /// No description provided for @navMyFarms.
+  ///
+  /// In en, this message translates to:
+  /// **'My farms'**
+  String get navMyFarms;
+
+  /// No description provided for @navMyListings.
+  ///
+  /// In en, this message translates to:
+  /// **'My listings'**
+  String get navMyListings;
+
+  /// No description provided for @navForecasts.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecasts'**
+  String get navForecasts;
+
+  /// No description provided for @navTrustScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust score'**
+  String get navTrustScore;
+
+  /// No description provided for @stateLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading...'**
+  String get stateLoading;
+
+  /// No description provided for @stateEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get stateEmpty;
+
+  /// No description provided for @stateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get stateError;
+
+  /// No description provided for @stateOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection'**
+  String get stateOffline;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
   /// No description provided for @listingHeading.
   ///
   /// In en, this message translates to:
@@ -1353,6 +1413,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log out'**
   String get logOut;
+
+  /// No description provided for @profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
 
   /// No description provided for @emptyTitle.
   ///

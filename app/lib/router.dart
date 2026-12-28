@@ -16,7 +16,7 @@ import 'screens/rate_farmer_screen.dart';
 import 'screens/record_delivery_screen.dart';
 import 'screens/record_sale_screen.dart';
 import 'screens/start_screen.dart';
-import 'theme/norfield_theme.dart';
+import 'theme/app_theme.dart';
 
 // Gives a screen the Norfield styling without changing the app theme.
 Widget _styled(Widget screen) => Theme(data: buildTheme(), child: screen);

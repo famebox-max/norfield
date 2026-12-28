@@ -1,7 +1,8 @@
 // Purpose: Widgets shared by the Norfield screens.
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import '../theme/norfield_theme.dart';
+import '../l10n/app_localizations.dart';
+import '../theme/app_theme.dart';
 
 void notice(BuildContext context, String screen) {
   ScaffoldMessenger.of(context)
@@ -137,7 +138,7 @@ class SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(bottom: 12),
         child: Row(
-                    children: [
+          children: [
             Expanded(
                 child: Text(title,
                     style: T.headlineMd(C.onPrimaryContainer))),
@@ -147,18 +148,19 @@ class SectionHeader extends StatelessWidget {
       );
 }
 
-
-/// Top bar for the Dashboard and My Farms screens.
-class FarmerAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const FarmerAppBar({super.key, required this.onNotifications});
+/// The shared top bar: title, notification bell and profile menu.
+class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
+  const AppTopBar({super.key, required this.onNotifications, this.title});
 
   final VoidCallback onNotifications;
+  final String? title; // Shows "Norfield" if not given.
 
   @override
   Size get preferredSize => const Size.fromHeight(64);
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return AppBar(
       toolbarHeight: 64,
       backgroundColor: C.surface,
@@ -175,31 +177,35 @@ class FarmerAppBar extends StatelessWidget implements PreferredSizeWidget {
           child: const Icon(Icons.eco, color: Colors.white, size: 20),
         ),
         const SizedBox(width: 8),
-        Text('Norfield', style: T.headlineMd(C.onPrimaryContainer)),
+        Flexible(
+          child: Text(title ?? l10n.brand,
+              overflow: TextOverflow.ellipsis,
+              style: T.headlineMd(C.onPrimaryContainer)),
+        ),
       ]),
       actions: [
         IconButton(
-          tooltip: 'Notifications',
+          tooltip: l10n.notifications,
           onPressed: onNotifications,
           icon: const Badge(
-            label: Text('3'),
+            label: Text('3'), // Fake unread number.
             backgroundColor: C.primary,
             child: Icon(Icons.notifications_outlined),
           ),
         ),
         PopupMenuButton<String>(
-          tooltip: 'Account menu',
+          tooltip: l10n.accountMenu,
           position: PopupMenuPosition.under,
-          onSelected: (v) => notice(context, v),
+          onSelected: (value) {
+            if (value == 'logout') {
+              context.go('/login');
+            } else {
+              notice(context, l10n.profile);
+            }
+          },
           itemBuilder: (_) => [
-            PopupMenuItem(
-              enabled: false,
-              child: Text('Jean Mbarga\nFarmer · West Region',
-                  style: T.label()),
-            ),
-            const PopupMenuItem(
-                value: 'Welcome page', child: Text('Welcome page')),
-            const PopupMenuItem(value: 'Log out', child: Text('Log out')),
+            PopupMenuItem(value: 'profile', child: Text(l10n.profile)),
+            PopupMenuItem(value: 'logout', child: Text(l10n.logOut)),
           ],
           icon: CircleAvatar(
             radius: 16,
@@ -239,18 +245,93 @@ class FarmerNavBar extends StatelessWidget {
             notice(context, 'Trust Score');
         }
       },
-      destinations: const [
+      destinations: [
         NavigationDestination(
-            icon: Icon(Icons.dashboard_outlined), label: 'Dashboard'),
+            icon: const Icon(Icons.dashboard_outlined),
+            label: AppLocalizations.of(context)!.navDashboard),
         NavigationDestination(
-            icon: Icon(Icons.agriculture_outlined), label: 'My farms'),
+            icon: const Icon(Icons.agriculture_outlined),
+            label: AppLocalizations.of(context)!.navMyFarms),
         NavigationDestination(
-            icon: Icon(Icons.inventory_2_outlined), label: 'Listings'),
+            icon: const Icon(Icons.inventory_2_outlined),
+            label: AppLocalizations.of(context)!.navMyListings),
         NavigationDestination(
-            icon: Icon(Icons.event_available_outlined), label: 'Forecasts'),
+            icon: const Icon(Icons.event_available_outlined),
+            label: AppLocalizations.of(context)!.navForecasts),
         NavigationDestination(
-            icon: Icon(Icons.verified_user_outlined), label: 'Trust'),
+            icon: const Icon(Icons.verified_user_outlined),
+            label: AppLocalizations.of(context)!.navTrustScore),
       ],
+    );
+  }
+}
+
+/// Bottom bar for buyers: Marketplace, My alerts, Notifications.
+class BuyerNavBar extends StatelessWidget {
+  const BuyerNavBar({super.key, required this.index});
+
+  final int index; // Which tab is highlighted.
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return NavigationBar(
+      selectedIndex: index,
+      backgroundColor: C.surface,
+      indicatorColor: C.buyerContainer,
+      onDestinationSelected: (i) {
+        if (i == index) return;
+        context.go(['/marketplace', '/alerts', '/notifications'][i]);
+      },
+      destinations: [
+        NavigationDestination(
+            icon: const Icon(Icons.storefront_outlined),
+            label: l10n.marketplace),
+        NavigationDestination(
+            icon: const Icon(Icons.notifications_active_outlined),
+            label: l10n.marketNavAlerts),
+        NavigationDestination(
+            icon: const Icon(Icons.notifications_outlined),
+            label: l10n.marketNavNotifications),
+      ],
+    );
+  }
+}
+
+enum StatusType { loading, empty, error, offline }
+
+/// Loading, nothing here, error and no internet messages.
+class StatusMessage extends StatelessWidget {
+  const StatusMessage(this.type, {super.key, this.onRetry});
+
+  final StatusType type;
+  final VoidCallback? onRetry; // Runs when "Try again" is tapped.
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final (icon, text) = switch (type) {
+      StatusType.loading => (Icons.hourglass_empty, l10n.stateLoading),
+      StatusType.empty => (Icons.inbox_outlined, l10n.stateEmpty),
+      StatusType.error => (Icons.error_outline, l10n.stateError),
+      StatusType.offline => (Icons.wifi_off, l10n.stateOffline),
+    };
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (type == StatusType.loading)
+            const CircularProgressIndicator()
+          else
+            Icon(icon, size: 48, color: C.muted),
+          const SizedBox(height: 12),
+          Text(text, style: T.bodyLg(), textAlign: TextAlign.center),
+          if (type == StatusType.error || type == StatusType.offline) ...[
+            const SizedBox(height: 12),
+            FilledButton(onPressed: onRetry, child: Text(l10n.tryAgain)),
+          ],
+        ],
+      ),
     );
   }
 }

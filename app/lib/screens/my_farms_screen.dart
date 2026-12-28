@@ -1,7 +1,7 @@
 // Purpose: List of the farmer's farms.
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import '../theme/norfield_theme.dart';
+import '../theme/app_theme.dart';
 import '../widgets/norfield_widgets.dart';
 
 class MyFarmsScreen extends StatelessWidget {
@@ -10,7 +10,7 @@ class MyFarmsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: FarmerAppBar(
+      appBar: AppTopBar(
           onNotifications: () => notice(context, 'Notifications')),
       bottomNavigationBar: const FarmerNavBar(index: 1),
       body: ListView(

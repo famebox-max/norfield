@@ -1,7 +1,7 @@
 // Purpose: Farmer dashboard.
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import '../theme/norfield_theme.dart';
+import '../theme/app_theme.dart';
 import '../widgets/norfield_widgets.dart';
 
 class FarmData {
@@ -86,7 +86,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: FarmerAppBar(onNotifications: _scrollToAlerts),
+      appBar: AppTopBar(onNotifications: _scrollToAlerts),
       bottomNavigationBar: const FarmerNavBar(index: 0),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),

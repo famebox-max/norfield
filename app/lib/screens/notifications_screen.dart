@@ -2,6 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
+import '../widgets/norfield_widgets.dart';
 
 // Tokens from s18_notifications.html. Move to the shared theme later.
 const _primary = Color(0xFF3B6D11);
@@ -199,25 +200,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               ),
         ],
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: 2,
-        backgroundColor: Colors.white,
-        indicatorColor: _buyerBox,
-        onDestinationSelected: (i) {
-          if (i != 2) _soon(i == 0 ? _l10n.marketplace : _l10n.myAlerts);
-        },
-        destinations: [
-          NavigationDestination(
-              icon: const Icon(Icons.storefront_outlined),
-              label: _l10n.marketplace),
-          NavigationDestination(
-              icon: const Icon(Icons.notifications_active_outlined),
-              label: _l10n.myAlerts),
-          NavigationDestination(
-              icon: const Icon(Icons.notifications_outlined),
-              label: _l10n.notificationsTitle),
-        ],
-      ),
+      bottomNavigationBar: const BuyerNavBar(index: 2),
     );
   }
 

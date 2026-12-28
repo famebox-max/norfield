@@ -466,6 +466,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingProfile => 'Farmer profile';
 
   @override
+  String get navDashboard => 'Dashboard';
+
+  @override
+  String get navMyFarms => 'My farms';
+
+  @override
+  String get navMyListings => 'My listings';
+
+  @override
+  String get navForecasts => 'Forecasts';
+
+  @override
+  String get navTrustScore => 'Trust score';
+
+  @override
+  String get stateLoading => 'Loading...';
+
+  @override
+  String get stateEmpty => 'Nothing here yet';
+
+  @override
+  String get stateError => 'Something went wrong';
+
+  @override
+  String get stateOffline => 'No internet connection';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
   String listingHeading(String crop, int kg) {
     return '$crop · $kg kg';
   }
@@ -762,6 +792,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logOut => 'Log out';
+
+  @override
+  String get profile => 'Profile';
 
   @override
   String get emptyTitle => 'No notifications yet';
