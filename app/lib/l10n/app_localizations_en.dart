@@ -481,6 +481,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navTrustScore => 'Trust score';
 
   @override
+  String get stateLoading => 'Loading...';
+
+  @override
+  String get stateEmpty => 'Nothing here yet';
+
+  @override
+  String get stateError => 'Something went wrong';
+
+  @override
+  String get stateOffline => 'No internet connection';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
   String listingHeading(String crop, int kg) {
     return '$crop · $kg kg';
   }

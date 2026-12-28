@@ -904,6 +904,36 @@ abstract class AppLocalizations {
   /// **'Trust score'**
   String get navTrustScore;
 
+  /// No description provided for @stateLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading...'**
+  String get stateLoading;
+
+  /// No description provided for @stateEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get stateEmpty;
+
+  /// No description provided for @stateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get stateError;
+
+  /// No description provided for @stateOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection'**
+  String get stateOffline;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
   /// No description provided for @listingHeading.
   ///
   /// In en, this message translates to:

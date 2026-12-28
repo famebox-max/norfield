@@ -297,3 +297,41 @@ class BuyerNavBar extends StatelessWidget {
     );
   }
 }
+
+enum StatusType { loading, empty, error, offline }
+
+/// Loading, nothing here, error and no internet messages.
+class StatusMessage extends StatelessWidget {
+  const StatusMessage(this.type, {super.key, this.onRetry});
+
+  final StatusType type;
+  final VoidCallback? onRetry; // Runs when "Try again" is tapped.
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final (icon, text) = switch (type) {
+      StatusType.loading => (Icons.hourglass_empty, l10n.stateLoading),
+      StatusType.empty => (Icons.inbox_outlined, l10n.stateEmpty),
+      StatusType.error => (Icons.error_outline, l10n.stateError),
+      StatusType.offline => (Icons.wifi_off, l10n.stateOffline),
+    };
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (type == StatusType.loading)
+            const CircularProgressIndicator()
+          else
+            Icon(icon, size: 48, color: C.muted),
+          const SizedBox(height: 12),
+          Text(text, style: T.bodyLg(), textAlign: TextAlign.center),
+          if (type == StatusType.error || type == StatusType.offline) ...[
+            const SizedBox(height: 12),
+            FilledButton(onPressed: onRetry, child: Text(l10n.tryAgain)),
+          ],
+        ],
+      ),
+    );
+  }
+}
