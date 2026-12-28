@@ -1,6 +1,7 @@
 ﻿import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:farmlink/data/fake_my_listings_data.dart';
+import '../widgets/norfield_widgets.dart';
 
 enum _ListingTab { all, active, sold, draft }
 enum _SortOption { newest, price, quality }
@@ -29,7 +30,6 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
   String _selectedFarm = 'all';
   _SortOption _sortBy = _SortOption.newest;
   String? _toastMessage;
-  bool _avatarMenuOpen = false;
 
   @override
   void initState() {
@@ -98,83 +98,8 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
 
     return Scaffold(
       backgroundColor: const Color(0xFFF1EFE8),
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
-        elevation: 0,
-        title: Row(
-          children: [
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                color: const Color(0xFF3B6D11),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Icon(Icons.eco, color: Colors.white, size: 20),
-            ),
-            const SizedBox(width: 8),
-            const Text(
-              'Norfield',
-              style: TextStyle(
-                color: Color(0xFF27500A),
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          IconButton(
-            tooltip: 'Notifications, 3 unread',
-            onPressed: () =>
-                _showNotice('Notifications (S18) is queued next in the build.'),
-            icon: const Badge(
-              label: Text('3'),
-              child: Icon(Icons.notifications_outlined),
-            ),
-          ),
-          PopupMenuButton<String>(
-            tooltip: 'Account menu',
-            initialValue: _avatarMenuOpen ? 'open' : null,
-            onOpened: () => setState(() => _avatarMenuOpen = true),
-            onCanceled: () => setState(() => _avatarMenuOpen = false),
-            onSelected: (value) {
-              setState(() => _avatarMenuOpen = false);
-              if (value == 'home') context.go('/');
-              if (value == 'logout') context.go('/login');
-            },
-            itemBuilder: (context) => const [
-              PopupMenuItem(
-                enabled: false,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Jean Mbarga',
-                        style: TextStyle(fontWeight: FontWeight.w600)),
-                    Text('Farmer · West Region', style: TextStyle(fontSize: 12)),
-                  ],
-                ),
-              ),
-              PopupMenuItem(value: 'home', child: Text('Welcome page')),
-              PopupMenuItem(value: 'logout', child: Text('Log out')),
-            ],
-            child: Padding(
-              padding: const EdgeInsets.only(right: 12),
-              child: CircleAvatar(
-                radius: 16,
-                backgroundColor: const Color(0xFFEAF3DE),
-                child: const Text(
-                  'JM',
-                  style: TextStyle(
-                    color: Color(0xFF27500A),
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
+      appBar: AppTopBar(
+        onNotifications: () => notice(context, 'Notifications'),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
@@ -421,45 +346,7 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
             ),
         ],
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: 2,
-        onDestinationSelected: (index) {
-          switch (index) {
-            case 0:
-              context.go('/dashboard');
-            case 1:
-              context.go('/farms');
-            case 2:
-              context.go('/my-listings');
-            case 3:
-              context.go('/forecast');
-            case 4:
-              _showNotice('Trust Score (S12) is queued next in the build.');
-          }
-        },
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.dashboard_outlined),
-            label: 'Dashboard',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.agriculture_outlined),
-            label: 'My farms',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.inventory_2),
-            label: 'Listings',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.event_available_outlined),
-            label: 'Forecasts',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.verified_user_outlined),
-            label: 'Trust',
-          ),
-        ],
-      ),
+      bottomNavigationBar: const FarmerNavBar(index: 2),
     );
   }
 }

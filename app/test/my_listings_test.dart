@@ -1,11 +1,15 @@
 ﻿import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:farmlink/screens/my_listings_screen.dart';
+import 'package:farmlink/l10n/app_localizations.dart';
 
 void main() {
   testWidgets('shows listings from fake data', (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(home: MyListingsScreen()),
+      const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: MyListingsScreen()),
     );
     expect(find.text('Roma Tomatoes · 200 kg'), findsWidgets);
 
@@ -19,7 +23,10 @@ void main() {
 
   testWidgets('shows empty message when listings are empty', (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(home: MyListingsScreen(initialListings: [])),
+      const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: MyListingsScreen(initialListings: [])),
     );
     expect(find.text('No listings yet'), findsOneWidget);
   });
@@ -28,6 +35,8 @@ void main() {
     var tapped = false;
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: MyListingsScreen(
           initialListings: const [],
           onCreateListing: () => tapped = true,
