@@ -1,4 +1,4 @@
-// Purpose: List of the app screens and their addresses.
+﻿// Purpose: List of the app screens and their addresses.
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'data/fake_listing_data.dart';
@@ -8,6 +8,8 @@ import 'screens/dashboard_screen.dart';
 import 'screens/farm_form_screen.dart';
 import 'screens/forecast_screen.dart';
 import 'screens/listing_detail_screen.dart';
+import 'screens/listing_form_screen.dart';
+import 'screens/my_listings_screen.dart';
 import 'screens/marketplace_screen.dart';
 import 'screens/my_alerts_screen.dart';
 import 'screens/my_farms_screen.dart';
@@ -63,9 +65,27 @@ final router = GoRouter(
       ),
     ),
     GoRoute(
+      path: '/listing-form',
+      builder: (context, state) {
+        final isEdit = state.uri.queryParameters['mode'] == 'edit';
+        return _styled(
+          ListingFormScreen(
+            initialEditMode: isEdit,
+            onSavedReturnToListings: (draft, {required publish}) {
+              context.go('/my-listings', extra: draft);
+            },
+          ),
+        );
+      },
+    ),
+    GoRoute(
+      path: '/my-listings',
+      builder: (context, state) => _styled(const MyListingsScreen()),
+    ),
+    GoRoute(
       path: '/marketplace',
       builder: (context, state) => const MarketplaceScreen(),
-          ),
+    ),
     GoRoute(
       path: '/alerts',
       builder: (context, state) => _styled(const MyAlertsScreen()),
@@ -76,3 +96,5 @@ final router = GoRouter(
     ),
   ],
 );
+
+
