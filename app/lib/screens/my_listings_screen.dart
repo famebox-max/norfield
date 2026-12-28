@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+﻿import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:farmlink/data/fake_my_listings_data.dart';
 
@@ -308,6 +308,7 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
             children: [
               Expanded(
                 child: DropdownButtonFormField<String>(
+                  isExpanded: true,
                   initialValue: _selectedFarm,
                   decoration: const InputDecoration(
                     isDense: true,

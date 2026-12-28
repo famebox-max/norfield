@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+﻿import 'package:material_ui/material_ui.dart';
 import '../data/fake_listing_form_data.dart';
 
 class ListingFormScreen extends StatefulWidget {
@@ -317,6 +317,7 @@ class _ListingFormScreenState extends State<ListingFormScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   DropdownButtonFormField<String>(
+                    isExpanded: true,
                     initialValue: _cropType,
                     decoration: const InputDecoration(labelText: 'Crop type'),
                     items: FakeListingFormData.cropTypes
@@ -328,6 +329,7 @@ class _ListingFormScreenState extends State<ListingFormScreen> {
                   ),
                   const SizedBox(height: 16),
                   DropdownButtonFormField<String>(
+                    isExpanded: true,
                     initialValue: _farmId,
                     decoration: const InputDecoration(labelText: 'Farm'),
                     items: FakeListingFormData.farms
