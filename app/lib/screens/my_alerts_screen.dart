@@ -5,6 +5,7 @@ import '../data/fake_alerts.dart';
 import '../l10n/app_localizations.dart';
 import '../models/harvest_alert.dart';
 import '../widgets/norfield_widgets.dart';
+import 'package:go_router/go_router.dart';
 
 class MyAlertsScreen extends StatelessWidget {
   const MyAlertsScreen({super.key, this.alerts = fakeAlerts});
@@ -16,7 +17,10 @@ class MyAlertsScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.alertsTitle)),
+      appBar: AppTopBar(
+        title: l10n.alertsTitle,
+        onNotifications: () => context.go('/notifications'),
+      ),
       bottomNavigationBar: const BuyerNavBar(index: 1),
       body: ListView(
         padding: const EdgeInsets.all(20),
