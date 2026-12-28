@@ -1,6 +1,6 @@
 // Purpose: Harvest forecast details.
 import 'package:material_ui/material_ui.dart';
-import '../theme/norfield_theme.dart';
+import '../theme/app_theme.dart';
 import '../widgets/norfield_widgets.dart';
 
 class ForecastScreen extends StatelessWidget {

@@ -1,7 +1,7 @@
 // Purpose: Widgets shared by the Norfield screens.
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import '../theme/norfield_theme.dart';
+import '../theme/app_theme.dart';
 
 void notice(BuildContext context, String screen) {
   ScaffoldMessenger.of(context)
