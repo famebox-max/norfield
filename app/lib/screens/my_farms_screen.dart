@@ -10,7 +10,7 @@ class MyFarmsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: FarmerAppBar(
+      appBar: AppTopBar(
           onNotifications: () => notice(context, 'Notifications')),
       bottomNavigationBar: const FarmerNavBar(index: 1),
       body: ListView(

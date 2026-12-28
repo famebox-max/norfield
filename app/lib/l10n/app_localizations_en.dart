@@ -764,6 +764,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logOut => 'Log out';
 
   @override
+  String get profile => 'Profile';
+
+  @override
   String get emptyTitle => 'No notifications yet';
 
   @override

@@ -6,10 +6,13 @@ import 'package:farmlink/screens/my_farms_screen.dart';
 import 'package:farmlink/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:farmlink/l10n/app_localizations.dart';
 
 Widget _wrap(Widget screen) {
   return MaterialApp(
     theme: buildTheme(),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
     home: screen,
   );
 }

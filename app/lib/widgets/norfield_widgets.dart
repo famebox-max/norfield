@@ -1,6 +1,7 @@
 // Purpose: Widgets shared by the Norfield screens.
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import '../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 
 void notice(BuildContext context, String screen) {
@@ -137,7 +138,7 @@ class SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(bottom: 12),
         child: Row(
-                    children: [
+          children: [
             Expanded(
                 child: Text(title,
                     style: T.headlineMd(C.onPrimaryContainer))),
@@ -147,18 +148,19 @@ class SectionHeader extends StatelessWidget {
       );
 }
 
-
-/// Top bar for the Dashboard and My Farms screens.
-class FarmerAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const FarmerAppBar({super.key, required this.onNotifications});
+/// The shared top bar: title, notification bell and profile menu.
+class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
+  const AppTopBar({super.key, required this.onNotifications, this.title});
 
   final VoidCallback onNotifications;
+  final String? title; // Shows "Norfield" if not given.
 
   @override
   Size get preferredSize => const Size.fromHeight(64);
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return AppBar(
       toolbarHeight: 64,
       backgroundColor: C.surface,
@@ -175,31 +177,35 @@ class FarmerAppBar extends StatelessWidget implements PreferredSizeWidget {
           child: const Icon(Icons.eco, color: Colors.white, size: 20),
         ),
         const SizedBox(width: 8),
-        Text('Norfield', style: T.headlineMd(C.onPrimaryContainer)),
+        Flexible(
+          child: Text(title ?? l10n.brand,
+              overflow: TextOverflow.ellipsis,
+              style: T.headlineMd(C.onPrimaryContainer)),
+        ),
       ]),
       actions: [
         IconButton(
-          tooltip: 'Notifications',
+          tooltip: l10n.notifications,
           onPressed: onNotifications,
           icon: const Badge(
-            label: Text('3'),
+            label: Text('3'), // Fake unread number.
             backgroundColor: C.primary,
             child: Icon(Icons.notifications_outlined),
           ),
         ),
         PopupMenuButton<String>(
-          tooltip: 'Account menu',
+          tooltip: l10n.accountMenu,
           position: PopupMenuPosition.under,
-          onSelected: (v) => notice(context, v),
+          onSelected: (value) {
+            if (value == 'logout') {
+              context.go('/login');
+            } else {
+              notice(context, l10n.profile);
+            }
+          },
           itemBuilder: (_) => [
-            PopupMenuItem(
-              enabled: false,
-              child: Text('Jean Mbarga\nFarmer · West Region',
-                  style: T.label()),
-            ),
-            const PopupMenuItem(
-                value: 'Welcome page', child: Text('Welcome page')),
-            const PopupMenuItem(value: 'Log out', child: Text('Log out')),
+            PopupMenuItem(value: 'profile', child: Text(l10n.profile)),
+            PopupMenuItem(value: 'logout', child: Text(l10n.logOut)),
           ],
           icon: CircleAvatar(
             radius: 16,

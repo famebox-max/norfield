@@ -531,6 +531,7 @@
   "accountMenu": "Account menu",
   "welcomePage": "Welcome page",
   "logOut": "Log out",
+  "profile": "Profile",
   "emptyTitle": "No notifications yet",
   "emptyHint": "Set a harvest alert and matches will appear here.",
   "emptyFilterTitle": "Nothing in this filter",

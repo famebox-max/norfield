@@ -86,7 +86,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: FarmerAppBar(onNotifications: _scrollToAlerts),
+      appBar: AppTopBar(onNotifications: _scrollToAlerts),
       bottomNavigationBar: const FarmerNavBar(index: 0),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
