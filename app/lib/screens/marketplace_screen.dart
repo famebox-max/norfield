@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/fake_listing_data.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
+import '../widgets/norfield_widgets.dart';
 
 class MarketplaceScreen extends StatefulWidget {
   const MarketplaceScreen({super.key, this.listings = fakeListings});
@@ -216,26 +217,7 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
           ],
         ],
       ),
-      bottomNavigationBar: NavigationBar(
-        onDestinationSelected: (i) {
-          if (i == 1) _notBuilt(l10n.marketNavAlerts);
-          if (i == 2) _notBuilt(l10n.marketNavNotifications);
-        },
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.storefront),
-            label: l10n.marketplace,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.notifications_active_outlined),
-            label: l10n.marketNavAlerts,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.notifications_outlined),
-            label: l10n.marketNavNotifications,
-          ),
-        ],
-      ),
+      bottomNavigationBar: const BuyerNavBar(index: 0),
     );
   }
 }

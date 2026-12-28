@@ -260,3 +260,35 @@ class FarmerNavBar extends StatelessWidget {
     );
   }
 }
+
+/// Bottom bar for buyers: Marketplace, My alerts, Notifications.
+class BuyerNavBar extends StatelessWidget {
+  const BuyerNavBar({super.key, required this.index});
+
+  final int index; // Which tab is highlighted.
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return NavigationBar(
+      selectedIndex: index,
+      backgroundColor: C.surface,
+      indicatorColor: C.buyerContainer,
+      onDestinationSelected: (i) {
+        if (i == index) return;
+        context.go(['/marketplace', '/alerts', '/notifications'][i]);
+      },
+      destinations: [
+        NavigationDestination(
+            icon: const Icon(Icons.storefront_outlined),
+            label: l10n.marketplace),
+        NavigationDestination(
+            icon: const Icon(Icons.notifications_active_outlined),
+            label: l10n.marketNavAlerts),
+        NavigationDestination(
+            icon: const Icon(Icons.notifications_outlined),
+            label: l10n.marketNavNotifications),
+      ],
+    );
+  }
+}

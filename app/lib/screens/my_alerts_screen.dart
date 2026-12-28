@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/fake_alerts.dart';
 import '../l10n/app_localizations.dart';
 import '../models/harvest_alert.dart';
+import '../widgets/norfield_widgets.dart';
 
 class MyAlertsScreen extends StatelessWidget {
   const MyAlertsScreen({super.key, this.alerts = fakeAlerts});
@@ -16,6 +17,7 @@ class MyAlertsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.alertsTitle)),
+      bottomNavigationBar: const BuyerNavBar(index: 1),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
