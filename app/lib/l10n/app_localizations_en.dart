@@ -466,6 +466,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingProfile => 'Farmer profile';
 
   @override
+  String get navDashboard => 'Dashboard';
+
+  @override
+  String get navMyFarms => 'My farms';
+
+  @override
+  String get navMyListings => 'My listings';
+
+  @override
+  String get navForecasts => 'Forecasts';
+
+  @override
+  String get navTrustScore => 'Trust score';
+
+  @override
   String listingHeading(String crop, int kg) {
     return '$crop · $kg kg';
   }

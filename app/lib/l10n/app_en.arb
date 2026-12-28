@@ -293,6 +293,11 @@
   "listingBack": "Back",
   "listingSetAlert": "Set price or harvest alert",
   "listingProfile": "Farmer profile",
+  "navDashboard": "Dashboard",
+  "navMyFarms": "My farms",
+  "navMyListings": "My listings",
+  "navForecasts": "Forecasts",
+  "navTrustScore": "Trust score",
   "listingHeading": "{crop} · {kg} kg",
   "@listingHeading": {
     "placeholders": {

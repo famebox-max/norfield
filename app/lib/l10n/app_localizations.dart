@@ -874,6 +874,36 @@ abstract class AppLocalizations {
   /// **'Farmer profile'**
   String get listingProfile;
 
+  /// No description provided for @navDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get navDashboard;
+
+  /// No description provided for @navMyFarms.
+  ///
+  /// In en, this message translates to:
+  /// **'My farms'**
+  String get navMyFarms;
+
+  /// No description provided for @navMyListings.
+  ///
+  /// In en, this message translates to:
+  /// **'My listings'**
+  String get navMyListings;
+
+  /// No description provided for @navForecasts.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecasts'**
+  String get navForecasts;
+
+  /// No description provided for @navTrustScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust score'**
+  String get navTrustScore;
+
   /// No description provided for @listingHeading.
   ///
   /// In en, this message translates to:

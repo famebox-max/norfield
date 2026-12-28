@@ -245,17 +245,22 @@ class FarmerNavBar extends StatelessWidget {
             notice(context, 'Trust Score');
         }
       },
-      destinations: const [
+      destinations: [
         NavigationDestination(
-            icon: Icon(Icons.dashboard_outlined), label: 'Dashboard'),
+            icon: const Icon(Icons.dashboard_outlined),
+            label: AppLocalizations.of(context)!.navDashboard),
         NavigationDestination(
-            icon: Icon(Icons.agriculture_outlined), label: 'My farms'),
+            icon: const Icon(Icons.agriculture_outlined),
+            label: AppLocalizations.of(context)!.navMyFarms),
         NavigationDestination(
-            icon: Icon(Icons.inventory_2_outlined), label: 'Listings'),
+            icon: const Icon(Icons.inventory_2_outlined),
+            label: AppLocalizations.of(context)!.navMyListings),
         NavigationDestination(
-            icon: Icon(Icons.event_available_outlined), label: 'Forecasts'),
+            icon: const Icon(Icons.event_available_outlined),
+            label: AppLocalizations.of(context)!.navForecasts),
         NavigationDestination(
-            icon: Icon(Icons.verified_user_outlined), label: 'Trust'),
+            icon: const Icon(Icons.verified_user_outlined),
+            label: AppLocalizations.of(context)!.navTrustScore),
       ],
     );
   }
