@@ -14,11 +14,12 @@ const fakeAlerts = <HarvestAlert>[
       town: 'Bamenda',
       quality: 84,
       confidence: 88,
+      trust: '4.72',
     ),
   ),
   HarvestAlert(
     crop: 'Irish Potatoes',
-    region: 'Any region',
+    region: 'any',
     minQuality: 75,
     minTrust: 4.0,
     minQuantityKg: 100,
@@ -33,3 +34,12 @@ const fakeAlerts = <HarvestAlert>[
     dateLine: 'Paused Dec 5',
   ),
 ];
+
+const alertCrops = [
+  'Roma Tomatoes',
+  'Plantain',
+  'Sweet Cassava',
+  'Irish Potatoes',
+];
+
+const alertRegions = ['West Region', 'Centre Region', 'Littoral Region'];

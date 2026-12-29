@@ -29,7 +29,7 @@ void main() {
     await tester.pumpWidget(_app(const MyAlertsScreen(alerts: [])));
     await tester.pumpAndSettle();
 
-    expect(find.text('No alerts yet'), findsOneWidget);
+    expect(find.text('You have no alerts yet.'), findsOneWidget);
     expect(find.byType(Card), findsNothing);
   });
 }
