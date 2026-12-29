@@ -238,7 +238,7 @@ class FarmerNavBar extends StatelessWidget {
           case 1:
             context.go('/farms');
           case 2:
-            notice(context, 'My Listings');
+            context.go('/my-listings');
           case 3:
             context.push('/forecast');
           case 4:
