@@ -17,3 +17,7 @@ app.include_router(farms_router)
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+from app.alerts import router as alerts_router  # noqa: E402
+
+app.include_router(alerts_router)

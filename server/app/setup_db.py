@@ -1,11 +1,12 @@
-# Purpose: Creates the tables in Supabase from database/schema.sql.
+# Purpose: Creates the tables in Supabase from database/schema*.sql.
 from pathlib import Path
 
 from app.db import connect
 
-SCHEMA = Path(__file__).resolve().parents[2] / "database" / "schema.sql"
+FOLDER = Path(__file__).resolve().parents[2] / "database"
 
 if __name__ == "__main__":
     with connect() as conn:
-        conn.execute(SCHEMA.read_text(encoding="utf-8"))
+        for file in sorted(FOLDER.glob("schema*.sql")):  # schema.sql runs first
+            conn.execute(file.read_text(encoding="utf-8"))
     print("Tables are ready.")
