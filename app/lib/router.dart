@@ -1,7 +1,9 @@
-﻿// Purpose: List of the app screens and their addresses.
+// Purpose: List of the app screens and their addresses.
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'data/fake_listing_data.dart';
+import 'data/fake_listing_form_data.dart';
+import 'data/fake_my_listings_data.dart';
 import 'screens/login_screen.dart';
 import 'screens/register_screen.dart';
 import 'screens/dashboard_screen.dart';
@@ -22,6 +24,21 @@ import 'theme/app_theme.dart';
 
 // Gives a screen the Norfield styling without changing the app theme.
 Widget _styled(Widget screen) => Theme(data: buildTheme(), child: screen);
+
+// Turns the form's answers into a row for My listings (fake data for now).
+FarmerListingItem _newListing(ListingDraft draft) {
+  final farm = FakeListingFormData.farms.firstWhere((f) => f.id == draft.farmId);
+  return FarmerListingItem(
+    id: 'new-listing',
+    title: '${draft.cropType} - ${draft.quantityKg.toStringAsFixed(0)} kg',
+    farmId: draft.farmId,
+    farmLabel: farm.name,
+    pricePerKgXaf: draft.pricePerKgXaf,
+    status: draft.isPublished ? ListingStatus.active : ListingStatus.draft,
+    ageOrder: 0,
+    qualityScore: farm.qualityScore,
+  );
+}
 
 final router = GoRouter(
   initialLocation: '/login',
@@ -80,7 +97,18 @@ final router = GoRouter(
     ),
     GoRoute(
       path: '/my-listings',
-      builder: (context, state) => _styled(const MyListingsScreen()),
+      builder: (context, state) {
+        final draft = state.extra as ListingDraft?;
+        // A new listing from the form goes on top.
+        return _styled(
+          MyListingsScreen(
+            initialListings: [
+              if (draft != null && draft.id == null) _newListing(draft),
+              ...fakeFarmerListings,
+            ],
+          ),
+        );
+      },
     ),
     GoRoute(
       path: '/marketplace',
