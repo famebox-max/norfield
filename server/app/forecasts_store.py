@@ -47,3 +47,10 @@ def for_farmer(farmer_id: int) -> list[dict]:
 def clear() -> None:
     """Empty the memory copy (used by tests)."""
     _forecasts.clear()
+
+
+def all_forecasts() -> list[dict]:
+    if not settings.database_url:
+        return list(_forecasts.values())
+    with connect() as conn:
+        return conn.execute("select * from harvest_forecasts").fetchall()

@@ -3,7 +3,7 @@ from datetime import date
 
 from fastapi import APIRouter, Depends
 
-from app import alerts_store, forecasts_store
+from app import alerts_store, forecasts_store, notifications_store
 from app.auth import current_login
 from app.errors import ApiError
 
@@ -15,6 +15,11 @@ def farmer(current: tuple = Depends(current_login)) -> dict:
     if user["role"] != "farmer":
         raise ApiError(403, "forbidden", "Only farmers can see forecasts.")
     return user
+
+
+def buyers_alerted(forecast_id: int) -> int:
+    rows = notifications_store.for_forecast(forecast_id)
+    return len({r["user_id"] for r in rows if r["alert_id"]})
 
 
 def item(forecast: dict, today: date) -> dict:
@@ -43,7 +48,7 @@ def list_forecasts(status: str = "all", user: dict = Depends(farmer)):
     return {
         "summary": {
             "active_count": len(active),
-            "buyers_alerted_total": 0,  # comes with notifications
+            "buyers_alerted_total": sum(buyers_alerted(i["id"]) for i in items),
             "next_harvest_days": min((i["days_to_harvest"] for i in active), default=None),
         },
         "items": wanted.get(status, items),
@@ -61,6 +66,7 @@ def forecast_detail(forecast_id: int, user: dict = Depends(farmer)):
             return {
                 "forecast": item(forecast, date.today())
                 | {"factors": {name: float(forecast[name]) for name in factors}},
-                "buyers_alerted": {"count": 0, "items": [], "more_count": 0},
+                # A count only: buyers' names are never shown to farmers.
+                "buyers_alerted": {"count": buyers_alerted(forecast_id), "items": [], "more_count": 0},
             }
     raise ApiError(404, "not_found", "Forecast not found.")
