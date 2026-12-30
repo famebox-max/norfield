@@ -89,3 +89,13 @@ def clear() -> None:
     """Empty the stand-in (used by tests)."""
     _users.clear()
     _tokens.clear()
+
+
+# With DATABASE_URL set, accounts are saved in Supabase instead of memory.
+from app.config import settings  # noqa: E402
+
+if settings.database_url:
+    from app.db_store import (  # noqa: F811
+        add_token, add_user, find_token, find_user_by_email, get_user,
+        reset_login_attempts, revoke_token, start_login_attempt,
+    )

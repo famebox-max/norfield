@@ -1,7 +1,7 @@
 // Purpose: Checks the login and sign-up screens.
 import 'package:farmlink/main.dart';
 import 'package:farmlink/router.dart';
-import 'package:farmlink/screens/start_screen.dart';
+import 'package:farmlink/screens/dashboard_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -41,7 +41,7 @@ void main() {
     await open(tester);
     await fill(tester, ['jean@example.com', 'Test123!']);
     await tap(tester, find.text('Log in to my account'));
-    expect(find.byType(StartScreen), findsOneWidget);
+    expect(find.byType(DashboardScreen), findsOneWidget);
   });
 
   testWidgets('register: empty fields show errors', (tester) async {
