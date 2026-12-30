@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
@@ -77,8 +77,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -86,9 +85,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -1450,6 +1447,174 @@ abstract class AppLocalizations {
   /// **'My alerts'**
   String get alertsTitle;
 
+  /// No description provided for @alertsNewAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'New alert'**
+  String get alertsNewAlert;
+
+  /// No description provided for @alertsFormTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New harvest alert'**
+  String get alertsFormTitle;
+
+  /// No description provided for @alertsCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop or category'**
+  String get alertsCrop;
+
+  /// No description provided for @alertsAnyCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Any crop'**
+  String get alertsAnyCrop;
+
+  /// No description provided for @alertsCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category: {name}'**
+  String alertsCategory(String name);
+
+  /// No description provided for @alertsRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get alertsRegion;
+
+  /// No description provided for @alertsAnyRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Any region'**
+  String get alertsAnyRegion;
+
+  /// No description provided for @alertsQualityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Min quality (0–100)'**
+  String get alertsQualityLabel;
+
+  /// No description provided for @alertsQualityError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from 0 to 100, or leave it blank.'**
+  String get alertsQualityError;
+
+  /// No description provided for @alertsTrustLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Min trust score'**
+  String get alertsTrustLabel;
+
+  /// No description provided for @alertsAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get alertsAny;
+
+  /// No description provided for @alertsQuantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum quantity (kg, optional)'**
+  String get alertsQuantityLabel;
+
+  /// No description provided for @alertsQuantityError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 0 or more, or leave it blank.'**
+  String get alertsQuantityError;
+
+  /// No description provided for @alertsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save alert'**
+  String get alertsSave;
+
+  /// No description provided for @alertsCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get alertsCancel;
+
+  /// No description provided for @alertsAnyQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Any quality'**
+  String get alertsAnyQuality;
+
+  /// No description provided for @alertsRegisteredToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered today · No forecast yet'**
+  String get alertsRegisteredToday;
+
+  /// No description provided for @alertsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert saved.'**
+  String get alertsSaved;
+
+  /// No description provided for @alertsEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit harvest alert'**
+  String get alertsEditTitle;
+
+  /// No description provided for @alertsEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get alertsEdit;
+
+  /// No description provided for @alertsRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get alertsRemove;
+
+  /// No description provided for @alertsReactivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactivate'**
+  String get alertsReactivate;
+
+  /// No description provided for @alertsAreYouSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure?'**
+  String get alertsAreYouSure;
+
+  /// No description provided for @alertsPausedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused today'**
+  String get alertsPausedToday;
+
+  /// No description provided for @alertsFarmerTrust.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer trust score: {trust}'**
+  String alertsFarmerTrust(String trust);
+
+  /// No description provided for @alertsViewListing.
+  ///
+  /// In en, this message translates to:
+  /// **'View listing'**
+  String get alertsViewListing;
+
+  /// No description provided for @alertsListingGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This listing is no longer available.'**
+  String get alertsListingGone;
+
+  /// No description provided for @alertsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total set'**
+  String get alertsTotal;
+
   /// No description provided for @alertsSubtitle.
   ///
   /// In en, this message translates to:
@@ -1459,13 +1624,13 @@ abstract class AppLocalizations {
   /// No description provided for @alertsEmptyTitle.
   ///
   /// In en, this message translates to:
-  /// **'No alerts yet'**
+  /// **'You have no alerts yet.'**
   String get alertsEmptyTitle;
 
   /// No description provided for @alertsEmptyHint.
   ///
   /// In en, this message translates to:
-  /// **'Your harvest alerts will appear here.'**
+  /// **'Set an alert to hear about harvests before they reach the market.'**
   String get alertsEmptyHint;
 
   /// No description provided for @alertsTriggered.

@@ -9,6 +9,7 @@ class AlertMatch {
     required this.town,
     required this.quality,
     required this.confidence,
+    required this.trust,
   });
 
   final String window;
@@ -16,13 +17,14 @@ class AlertMatch {
   final String town;
   final int quality;
   final int confidence;
+  final String trust; // the farmer's trust score
 }
 
 class HarvestAlert {
   const HarvestAlert({
     required this.crop,
     required this.region,
-    required this.minQuality,
+    this.minQuality,
     required this.status,
     required this.dateLine,
     this.minTrust,
@@ -32,7 +34,7 @@ class HarvestAlert {
 
   final String crop;
   final String region;
-  final int minQuality;
+  final int? minQuality; // null means any quality
   final AlertStatus status;
   final String dateLine; // Real dates can replace this later.
   final double? minTrust; // null means any trust

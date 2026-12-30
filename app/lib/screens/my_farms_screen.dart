@@ -1,6 +1,7 @@
 // Purpose: List of the farmer's farms.
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+
 import '../theme/app_theme.dart';
 import '../widgets/norfield_widgets.dart';
 
@@ -11,35 +12,43 @@ class MyFarmsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppTopBar(
-          onNotifications: () => notice(context, 'Notifications')),
+        onNotifications: () => notice(context, 'Notifications'),
+      ),
       bottomNavigationBar: const FarmerNavBar(index: 1),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          Row(children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('My farms', style: T.headlineLg()),
-                  Text('Manage your registered plots and crop logs.',
-                      style: T.body()),
-                ],
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('My farms', style: T.headlineLg()),
+                    Text(
+                      'Manage your registered plots and crop logs.',
+                      style: T.body(),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
-            FilledButton.icon(
-              onPressed: () => context.push('/farm-form'),
-              icon: const Icon(Icons.add, size: 18),
-              label: const Text('Add farm'),
-            ),
-          ]),
+              const SizedBox(width: 8),
+              FilledButton.icon(
+                onPressed: () => context.push('/farm-form'),
+                icon: const Icon(Icons.add, size: 18),
+                label: const Text('Add farm'),
+              ),
+            ],
+          ),
           const SizedBox(height: 20),
-          EqualGrid(columns: 3, children: [
-            _summary('Total farms', '2'),
-            _summary('Up to date', '1 / 2'),
-            _summary('Avg quality', '81.5'),
-          ]),
+          EqualGrid(
+            columns: 3,
+            children: [
+              _summary('Total farms', '2'),
+              _summary('Up to date', '1 / 2'),
+              _summary('Avg quality', '81.5'),
+            ],
+          ),
           const SizedBox(height: 20),
           const _FarmCard(
             farmId: 'farm1',
@@ -96,14 +105,14 @@ class MyFarmsScreen extends StatelessWidget {
   }
 
   Widget _summary(String title, String value) => AppCard(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title, style: T.small()),
-            Text(value, style: T.headlineMd()),
-          ],
-        ),
-      );
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: T.small()),
+        Text(value, style: T.headlineMd()),
+      ],
+    ),
+  );
 }
 
 class _FarmCard extends StatelessWidget {
@@ -139,15 +148,22 @@ class _FarmCard extends StatelessWidget {
                   children: [
                     Text(name, style: T.headlineSm()),
                     if (!overdue)
-                      const Pill('Forecast active',
-                          bg: C.tertiaryContainer, fg: C.tertiary),
+                      const Pill(
+                        'Forecast active',
+                        bg: C.tertiaryContainer,
+                        fg: C.tertiary,
+                      ),
                     Text(subtitle, style: T.body()),
                   ],
                 ),
               ),
               overdue
-                  ? const Pill('Overdue',
-                      bg: C.errorContainer, fg: C.error, dot: C.error)
+                  ? const Pill(
+                      'Overdue',
+                      bg: C.errorContainer,
+                      fg: C.error,
+                      dot: C.error,
+                    )
                   : const Pill('Active', dot: C.primary),
             ],
           ),
@@ -163,43 +179,51 @@ class _FarmCard extends StatelessWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                        'No farm update in 6 hours. Review your farm log to keep scores current.',
-                        style: T.body(C.error)),
+                      'No farm update in 6 hours. Review your farm log to keep scores current.',
+                      style: T.body(C.error),
+                    ),
                   ),
                 ],
               ),
             ),
           ],
           const Divider(height: 24, color: C.container),
-          Row(children: [
-            for (final s in stats.entries)
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(s.key, style: T.small()),
-                    Text(s.value, style: T.labelLg()),
-                  ],
+          Row(
+            children: [
+              for (final s in stats.entries)
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(s.key, style: T.small()),
+                      Text(s.value, style: T.labelLg()),
+                    ],
+                  ),
                 ),
-              ),
-          ]),
+            ],
+          ),
           const SizedBox(height: 12),
-          EqualGrid(columns: 3, gap: 4, children: [
-            for (final c in conditions.entries)
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
+          EqualGrid(
+            columns: 3,
+            gap: 4,
+            children: [
+              for (final c in conditions.entries)
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
                     color: C.background,
-                    borderRadius: BorderRadius.circular(6)),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(c.key, style: T.small()),
-                    Text(c.value, style: T.labelLg()),
-                  ],
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(c.key, style: T.small()),
+                      Text(c.value, style: T.labelLg()),
+                    ],
+                  ),
                 ),
-              ),
-          ]),
+            ],
+          ),
           const SizedBox(height: 12),
           Wrap(
             spacing: 12,
@@ -209,26 +233,27 @@ class _FarmCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          Row(children: [
-            Expanded(
-              child: OutlinedButton(
-                onPressed: () => context.push('/farm-form', extra: farmId),
-                child: const Text('Edit farm'),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: FilledButton(
-                style: FilledButton.styleFrom(
-                  backgroundColor: C.primaryContainer,
-                  foregroundColor: C.onPrimaryContainer,
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => context.push('/farm-form', extra: farmId),
+                  child: const Text('Edit farm'),
                 ),
-                onPressed: () =>
-                    context.go('/dashboard'),
-                child: const Text('View dashboard'),
               ),
-            ),
-          ]),
+              const SizedBox(width: 8),
+              Expanded(
+                child: FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: C.primaryContainer,
+                    foregroundColor: C.onPrimaryContainer,
+                  ),
+                  onPressed: () => context.go('/dashboard'),
+                  child: const Text('View dashboard'),
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );
@@ -239,7 +264,9 @@ class _DashedBorder extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final rect = RRect.fromRectAndRadius(
-        Offset.zero & size, const Radius.circular(8));
+      Offset.zero & size,
+      const Radius.circular(8),
+    );
     canvas.drawRRect(rect, Paint()..color = C.surface);
     final line = Paint()
       ..color = C.outline

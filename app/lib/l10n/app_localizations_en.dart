@@ -812,14 +812,104 @@ class AppLocalizationsEn extends AppLocalizations {
   String get alertsTitle => 'My alerts';
 
   @override
+  String get alertsNewAlert => 'New alert';
+
+  @override
+  String get alertsFormTitle => 'New harvest alert';
+
+  @override
+  String get alertsCrop => 'Crop or category';
+
+  @override
+  String get alertsAnyCrop => 'Any crop';
+
+  @override
+  String alertsCategory(String name) {
+    return 'Category: $name';
+  }
+
+  @override
+  String get alertsRegion => 'Region';
+
+  @override
+  String get alertsAnyRegion => 'Any region';
+
+  @override
+  String get alertsQualityLabel => 'Min quality (0–100)';
+
+  @override
+  String get alertsQualityError =>
+      'Enter a whole number from 0 to 100, or leave it blank.';
+
+  @override
+  String get alertsTrustLabel => 'Min trust score';
+
+  @override
+  String get alertsAny => 'Any';
+
+  @override
+  String get alertsQuantityLabel => 'Minimum quantity (kg, optional)';
+
+  @override
+  String get alertsQuantityError => 'Enter 0 or more, or leave it blank.';
+
+  @override
+  String get alertsSave => 'Save alert';
+
+  @override
+  String get alertsCancel => 'Cancel';
+
+  @override
+  String get alertsAnyQuality => 'Any quality';
+
+  @override
+  String get alertsRegisteredToday => 'Registered today · No forecast yet';
+
+  @override
+  String get alertsSaved => 'Alert saved.';
+
+  @override
+  String get alertsEditTitle => 'Edit harvest alert';
+
+  @override
+  String get alertsEdit => 'Edit';
+
+  @override
+  String get alertsRemove => 'Remove';
+
+  @override
+  String get alertsReactivate => 'Reactivate';
+
+  @override
+  String get alertsAreYouSure => 'Are you sure?';
+
+  @override
+  String get alertsPausedToday => 'Paused today';
+
+  @override
+  String alertsFarmerTrust(String trust) {
+    return 'Farmer trust score: $trust';
+  }
+
+  @override
+  String get alertsViewListing => 'View listing';
+
+  @override
+  String get alertsListingGone => 'This listing is no longer available.';
+
+  @override
+  String get alertsTotal => 'Total set';
+
+  @override
   String get alertsSubtitle =>
       'Get notified when matching harvests are forecast.';
 
   @override
-  String get alertsEmptyTitle => 'No alerts yet';
+  String get alertsEmptyTitle => 'You have no alerts yet.';
 
   @override
-  String get alertsEmptyHint => 'Your harvest alerts will appear here.';
+  String get alertsEmptyHint =>
+      'Set an alert to hear about harvests before they reach the market.';
 
   @override
   String get alertsTriggered => 'Triggered';

@@ -547,9 +547,51 @@
   "emptyFilterTitle": "Nothing in this filter",
   "emptyFilterHint": "Choose All to see your other notifications.",
   "alertsTitle": "My alerts",
+  "alertsNewAlert": "New alert",
+  "alertsFormTitle": "New harvest alert",
+  "alertsCrop": "Crop or category",
+  "alertsAnyCrop": "Any crop",
+  "alertsCategory": "Category: {name}",
+  "@alertsCategory": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsRegion": "Region",
+  "alertsAnyRegion": "Any region",
+  "alertsQualityLabel": "Min quality (0–100)",
+  "alertsQualityError": "Enter a whole number from 0 to 100, or leave it blank.",
+  "alertsTrustLabel": "Min trust score",
+  "alertsAny": "Any",
+  "alertsQuantityLabel": "Minimum quantity (kg, optional)",
+  "alertsQuantityError": "Enter 0 or more, or leave it blank.",
+  "alertsSave": "Save alert",
+  "alertsCancel": "Cancel",
+  "alertsAnyQuality": "Any quality",
+  "alertsRegisteredToday": "Registered today · No forecast yet",
+  "alertsSaved": "Alert saved.",
+  "alertsEditTitle": "Edit harvest alert",
+  "alertsEdit": "Edit",
+  "alertsRemove": "Remove",
+  "alertsReactivate": "Reactivate",
+  "alertsAreYouSure": "Are you sure?",
+  "alertsPausedToday": "Paused today",
+  "alertsFarmerTrust": "Farmer trust score: {trust}",
+  "@alertsFarmerTrust": {
+    "placeholders": {
+      "trust": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsViewListing": "View listing",
+  "alertsListingGone": "This listing is no longer available.",
+  "alertsTotal": "Total set",
   "alertsSubtitle": "Get notified when matching harvests are forecast.",
-  "alertsEmptyTitle": "No alerts yet",
-  "alertsEmptyHint": "Your harvest alerts will appear here.",
+  "alertsEmptyTitle": "You have no alerts yet.",
+  "alertsEmptyHint": "Set an alert to hear about harvests before they reach the market.",
   "alertsTriggered": "Triggered",
   "alertsWatching": "Watching",
   "alertsInactive": "Inactive",
