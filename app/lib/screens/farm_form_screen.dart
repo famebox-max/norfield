@@ -1,6 +1,7 @@
 // Purpose: Add or edit a farm.
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+
 import '../theme/app_theme.dart';
 import '../widgets/norfield_widgets.dart';
 
@@ -104,21 +105,26 @@ class _FarmFormScreenState extends State<FarmFormScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(children: [
-              Expanded(
-                child: Text('Step $_step of 3 — ${stepNames[_step - 1]}',
-                    style: T.label(C.onPrimaryContainer)),
-              ),
-              Pill(_edit ? 'Editing farm' : 'New farm'),
-            ]),
-            const SizedBox(height: 8),
-            Row(children: [
-              for (var i = 1; i <= 3; i++) ...[
-                if (i > 1) const SizedBox(width: 4),
+            Row(
+              children: [
                 Expanded(
-                    child: ProgressBar(i <= _step ? 1 : 0, height: 8)),
+                  child: Text(
+                    'Step $_step of 3 — ${stepNames[_step - 1]}',
+                    style: T.label(C.onPrimaryContainer),
+                  ),
+                ),
+                Pill(_edit ? 'Editing farm' : 'New farm'),
               ],
-            ]),
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                for (var i = 1; i <= 3; i++) ...[
+                  if (i > 1) const SizedBox(width: 4),
+                  Expanded(child: ProgressBar(i <= _step ? 1 : 0, height: 8)),
+                ],
+              ],
+            ),
             const SizedBox(height: 20),
             if (_step == 1) ..._details(),
             if (_step == 2) ..._setup(),
@@ -131,300 +137,347 @@ class _FarmFormScreenState extends State<FarmFormScreen> {
   }
 
   Widget _labelled(String label, Widget field) => Padding(
-        padding: const EdgeInsets.only(bottom: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(label, style: T.label(C.bodyDark)),
-            const SizedBox(height: 4),
-            field,
-          ],
-        ),
-      );
+    padding: const EdgeInsets.only(bottom: 16),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: T.label(C.bodyDark)),
+        const SizedBox(height: 4),
+        field,
+      ],
+    ),
+  );
 
-  Widget _input(TextEditingController c, String hint,
-          {TextInputType? type, int lines = 1}) =>
-      TextField(
-        controller: c,
-        keyboardType: type,
-        maxLines: lines,
-        decoration: InputDecoration(hintText: hint),
-      );
+  Widget _input(
+    TextEditingController c,
+    String hint, {
+    TextInputType? type,
+    int lines = 1,
+  }) => TextField(
+    controller: c,
+    keyboardType: type,
+    maxLines: lines,
+    decoration: InputDecoration(hintText: hint),
+  );
 
-  Widget _dropdown(String value, List<String> options,
-          ValueChanged<String> onChanged) =>
-      InputDecorator(
-        decoration: const InputDecoration(),
-        child: DropdownButtonHideUnderline(
-          child: DropdownButton<String>(
-            value: value,
-            isExpanded: true,
-            isDense: true,
-            items: [
-              for (final o in options)
-                DropdownMenuItem(
-                    value: o,
-                    child: Text(o, overflow: TextOverflow.ellipsis)),
-            ],
-            onChanged: (v) => setState(() => onChanged(v!)),
-          ),
-        ),
-      );
+  Widget _dropdown(
+    String value,
+    List<String> options,
+    ValueChanged<String> onChanged,
+  ) => InputDecorator(
+    decoration: const InputDecoration(),
+    child: DropdownButtonHideUnderline(
+      child: DropdownButton<String>(
+        value: value,
+        isExpanded: true,
+        isDense: true,
+        items: [
+          for (final o in options)
+            DropdownMenuItem(
+              value: o,
+              child: Text(o, overflow: TextOverflow.ellipsis),
+            ),
+        ],
+        onChanged: (v) => setState(() => onChanged(v!)),
+      ),
+    ),
+  );
 
   List<Widget> _details() => [
-        AppCard(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    AppCard(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _labelled('Farm name', _input(_name, 'e.g. Bamenda Highlands Farm')),
+          Row(
             children: [
-              _labelled('Farm name',
-                  _input(_name, 'e.g. Bamenda Highlands Farm')),
-              Row(children: [
-                Expanded(
-                  child: _labelled(
-                    'Region',
-                    _dropdown(_region, const [
-                      'West', 'Centre', 'Littoral', 'North-West', 'South-West',
-                      'South', 'East', 'Adamawa', 'North', 'Far North',
-                    ], (v) => _region = v),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: _labelled(
-                      'Town / village', _input(_town, 'e.g. Bafoussam')),
-                ),
-              ]),
-              Row(children: [
-                Expanded(
-                  child: _labelled(
-                    'Size (hectares)',
-                    _input(_size, '2.4',
-                        type: const TextInputType.numberWithOptions(
-                            decimal: true)),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: _labelled(
-                    'Primary crop',
-                    _dropdown(_crop, const [
-                      'Roma Tomatoes', 'Sweet Cassava', 'Plantain', 'Maize',
-                      'Irish Potatoes',
-                    ], (v) => _crop = v),
-                  ),
-                ),
-              ]),
-              _labelled(
-                'Planting date',
-                InkWell(
-                  onTap: _pickDate,
-                  child: InputDecorator(
-                    decoration: const InputDecoration(
-                        suffixIcon: Icon(Icons.calendar_today, size: 18)),
-                    child: Text(MaterialLocalizations.of(context)
-                        .formatMediumDate(_planted)),
-                  ),
+              Expanded(
+                child: _labelled(
+                  'Region',
+                  _dropdown(_region, const [
+                    'West',
+                    'Centre',
+                    'Littoral',
+                    'North-West',
+                    'South-West',
+                    'South',
+                    'East',
+                    'Adamawa',
+                    'North',
+                    'Far North',
+                  ], (v) => _region = v),
                 ),
               ),
-              _labelled(
-                'Coordinates (optional)',
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    TextButton.icon(
-                      // Demo values. Use the geolocator package for real GPS.
-                      onPressed: () {
-                        _lat.text = '5.9631';
-                        _lng.text = '10.1591';
-                      },
-                      icon: const Icon(Icons.my_location, size: 18),
-                      label: const Text('Use my phone location'),
-                    ),
-                    Row(children: [
-                      Expanded(child: _input(_lat, 'Latitude')),
-                      const SizedBox(width: 8),
-                      Expanded(child: _input(_lng, 'Longitude')),
-                    ]),
-                    Text('Used for regional harvest reports.',
-                        style: T.small()),
-                  ],
+              const SizedBox(width: 8),
+              Expanded(
+                child: _labelled(
+                  'Town / village',
+                  _input(_town, 'e.g. Bafoussam'),
                 ),
               ),
-              _labelled(
-                  'Additional notes (optional)',
-                  _input(_notes, 'Terraced hillside plot near stream...',
-                      lines: 2)),
             ],
           ),
-        ),
-        const SizedBox(height: 16),
-        FilledButton(
-          onPressed: () => setState(() => _step = 2),
-          child: const Text('Continue to crop setup →'),
-        ),
-      ];
-
-  List<Widget> _setup() => [
-        AppCard(
-          color: C.secondaryContainer,
-          borderColor: C.secondary,
-          child: Text(
-              'Set your baseline growing conditions so Norfield can calculate quality scores and 28-day harvest windows.',
-              style: T.body(C.onSecondaryContainer)),
-        ),
-        const SizedBox(height: 16),
-        AppCard(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+          Row(
             children: [
-              _labelled(
-                  'Soil type',
-                  _dropdown(
-                      _soil,
-                      const ['Volcanic loam', 'Clay loam', 'Sandy loam'],
-                      (v) => _soil = v)),
-              _labelled(
-                  'Irrigation method',
-                  _dropdown(
-                      _irrigation,
-                      const ['Rain-fed', 'Stream-fed', 'Drip / manual'],
-                      (v) => _irrigation = v)),
-              _labelled(
-                  'Check-in reminder',
-                  _dropdown(
-                      _cadence,
-                      const ['Daily', 'Every 3 days', 'Weekly'],
-                      (v) => _cadence = v)),
-              OutlinedButton.icon(
-                onPressed: () => setState(() => _baseline = true),
-                icon: const Icon(Icons.fact_check_outlined, size: 18),
-                label: const Text('Confirm crop baseline'),
-              ),
-              if (_baseline) ...[
-                const SizedBox(height: 8),
-                AppCard(
-                  color: C.primaryContainer,
-                  borderColor: C.primary,
-                  child: Text('✓ Baseline confirmed. Ready to save your farm.',
-                      style: T.body(C.onPrimaryContainer)),
+              Expanded(
+                child: _labelled(
+                  'Size (hectares)',
+                  _input(
+                    _size,
+                    '2.4',
+                    type: const TextInputType.numberWithOptions(decimal: true),
+                  ),
                 ),
-              ],
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _labelled(
+                  'Primary crop',
+                  _dropdown(_crop, const [
+                    'Roma Tomatoes',
+                    'Sweet Cassava',
+                    'Plantain',
+                    'Maize',
+                    'Irish Potatoes',
+                  ], (v) => _crop = v),
+                ),
+              ),
             ],
           ),
-        ),
-        const SizedBox(height: 16),
-        Row(children: [
-          Expanded(
-            child: OutlinedButton(
-              onPressed: () => setState(() => _step = 1),
-              child: const Text('Back'),
+          _labelled(
+            'Planting date',
+            InkWell(
+              onTap: _pickDate,
+              child: InputDecorator(
+                decoration: const InputDecoration(
+                  suffixIcon: Icon(Icons.calendar_today, size: 18),
+                ),
+                child: Text(
+                  MaterialLocalizations.of(context).formatMediumDate(_planted),
+                ),
+              ),
             ),
           ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: FilledButton(
-              onPressed: () => setState(() => _step = 3),
-              child: const Text('Review farm'),
-            ),
-          ),
-        ]),
-      ];
-
-  Widget _summaryRow(String label, String value) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        child: Row(children: [
-          Text(label, style: T.label(C.muted)),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(value,
-                textAlign: TextAlign.end, style: T.body(C.onSurface)),
-          ),
-        ]),
-      );
-
-  List<Widget> _confirm() => [
-        AppCard(
-          padding: const EdgeInsets.all(16),
-          child: Column(children: [
-            _summaryRow('Farm name', _or(_name, 'Bamenda Highlands Farm')),
-            _summaryRow('Location', '${_or(_town, 'Bafoussam')}, $_region'),
-            _summaryRow('Crop & size', '$_crop · ${_or(_size, '2.4')} ha'),
-            _summaryRow('Soil & irrigation', '$_soil · $_irrigation'),
-          ]),
-        ),
-        const SizedBox(height: 16),
-        if (_saved) ...[
-          AppCard(
-            color: C.primaryContainer,
-            borderColor: C.primary,
-            child: Column(
+          _labelled(
+            'Coordinates (optional)',
+            Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                    'Farm saved! You can now log conditions or create a produce listing.',
-                    style: T.body(C.onPrimaryContainer)),
-                Wrap(children: [
-                  TextButton(
-                    onPressed: () =>
-                        context.go('/farms'),
-                    child: const Text('Go to My Farms'),
-                  ),
-                  TextButton(
-                    onPressed: () =>
-                        context.go('/dashboard'),
-                    child: const Text('Open Dashboard'),
-                  ),
-                ]),
+                TextButton.icon(
+                  // Demo values. Use the geolocator package for real GPS.
+                  onPressed: () {
+                    _lat.text = '5.9631';
+                    _lng.text = '10.1591';
+                  },
+                  icon: const Icon(Icons.my_location, size: 18),
+                  label: const Text('Use my phone location'),
+                ),
+                Row(
+                  children: [
+                    Expanded(child: _input(_lat, 'Latitude')),
+                    const SizedBox(width: 8),
+                    Expanded(child: _input(_lng, 'Longitude')),
+                  ],
+                ),
+                Text('Used for regional harvest reports.', style: T.small()),
               ],
             ),
           ),
-          const SizedBox(height: 16),
+          _labelled(
+            'Additional notes (optional)',
+            _input(_notes, 'Terraced hillside plot near stream...', lines: 2),
+          ),
         ],
-        Row(children: [
-          Expanded(
-            child: OutlinedButton(
-              onPressed: () =>
-                  context.go('/farms'),
-              child: const Text('Cancel'),
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: FilledButton(
-              onPressed: () => setState(() => _saved = true),
-              child: const Text('Save farm'),
-            ),
-          ),
-        ]),
-      ];
+      ),
+    ),
+    const SizedBox(height: 16),
+    FilledButton(
+      onPressed: () => setState(() => _step = 2),
+      child: const Text('Continue to crop setup →'),
+    ),
+  ];
 
-  Widget _archive() => AppCard(
-        color: C.errorContainer,
-        borderColor: C.error,
-        padding: const EdgeInsets.all(16),
+  List<Widget> _setup() => [
+    AppCard(
+      color: C.secondaryContainer,
+      borderColor: C.secondary,
+      child: Text(
+        'Set your baseline growing conditions so Norfield can calculate quality scores and 28-day harvest windows.',
+        style: T.body(C.onSecondaryContainer),
+      ),
+    ),
+    const SizedBox(height: 16),
+    AppCard(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _labelled(
+            'Soil type',
+            _dropdown(_soil, const [
+              'Volcanic loam',
+              'Clay loam',
+              'Sandy loam',
+            ], (v) => _soil = v),
+          ),
+          _labelled(
+            'Irrigation method',
+            _dropdown(_irrigation, const [
+              'Rain-fed',
+              'Stream-fed',
+              'Drip / manual',
+            ], (v) => _irrigation = v),
+          ),
+          _labelled(
+            'Check-in reminder',
+            _dropdown(_cadence, const [
+              'Daily',
+              'Every 3 days',
+              'Weekly',
+            ], (v) => _cadence = v),
+          ),
+          OutlinedButton.icon(
+            onPressed: () => setState(() => _baseline = true),
+            icon: const Icon(Icons.fact_check_outlined, size: 18),
+            label: const Text('Confirm crop baseline'),
+          ),
+          if (_baseline) ...[
+            const SizedBox(height: 8),
+            AppCard(
+              color: C.primaryContainer,
+              borderColor: C.primary,
+              child: Text(
+                '✓ Baseline confirmed. Ready to save your farm.',
+                style: T.body(C.onPrimaryContainer),
+              ),
+            ),
+          ],
+        ],
+      ),
+    ),
+    const SizedBox(height: 16),
+    Row(
+      children: [
+        Expanded(
+          child: OutlinedButton(
+            onPressed: () => setState(() => _step = 1),
+            child: const Text('Back'),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: FilledButton(
+            onPressed: () => setState(() => _step = 3),
+            child: const Text('Review farm'),
+          ),
+        ),
+      ],
+    ),
+  ];
+
+  Widget _summaryRow(String label, String value) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 8),
+    child: Row(
+      children: [
+        Text(label, style: T.label(C.muted)),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(
+            value,
+            textAlign: TextAlign.end,
+            style: T.body(C.onSurface),
+          ),
+        ),
+      ],
+    ),
+  );
+
+  List<Widget> _confirm() => [
+    AppCard(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        children: [
+          _summaryRow('Farm name', _or(_name, 'Bamenda Highlands Farm')),
+          _summaryRow('Location', '${_or(_town, 'Bafoussam')}, $_region'),
+          _summaryRow('Crop & size', '$_crop · ${_or(_size, '2.4')} ha'),
+          _summaryRow('Soil & irrigation', '$_soil · $_irrigation'),
+        ],
+      ),
+    ),
+    const SizedBox(height: 16),
+    if (_saved) ...[
+      AppCard(
+        color: C.primaryContainer,
+        borderColor: C.primary,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Archive this farm', style: T.headlineSm(C.error)),
-            const SizedBox(height: 8),
             Text(
-                'Archiving hides this farm from active listings. Your past sales and trust score history are kept.',
-                style: T.body(C.error)),
-            const SizedBox(height: 8),
-            FilledButton(
-              style: FilledButton.styleFrom(backgroundColor: C.error),
-              onPressed: () => setState(() => _archived = true),
-              child: const Text('Archive farm'),
+              'Farm saved! You can now log conditions or create a produce listing.',
+              style: T.body(C.onPrimaryContainer),
             ),
-            if (_archived)
-              TextButton(
-                onPressed: () =>
-                    context.go('/farms'),
-                child: const Text('Farm archived. Return to My Farms'),
-              ),
+            Wrap(
+              children: [
+                TextButton(
+                  onPressed: () => context.go('/farms'),
+                  child: const Text('Go to My Farms'),
+                ),
+                TextButton(
+                  onPressed: () => context.go('/dashboard'),
+                  child: const Text('Open Dashboard'),
+                ),
+              ],
+            ),
           ],
         ),
-      );
+      ),
+      const SizedBox(height: 16),
+    ],
+    Row(
+      children: [
+        Expanded(
+          child: OutlinedButton(
+            onPressed: () => context.go('/farms'),
+            child: const Text('Cancel'),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: FilledButton(
+            onPressed: () => setState(() => _saved = true),
+            child: const Text('Save farm'),
+          ),
+        ),
+      ],
+    ),
+  ];
+
+  Widget _archive() => AppCard(
+    color: C.errorContainer,
+    borderColor: C.error,
+    padding: const EdgeInsets.all(16),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Archive this farm', style: T.headlineSm(C.error)),
+        const SizedBox(height: 8),
+        Text(
+          'Archiving hides this farm from active listings. Your past sales and trust score history are kept.',
+          style: T.body(C.error),
+        ),
+        const SizedBox(height: 8),
+        FilledButton(
+          style: FilledButton.styleFrom(backgroundColor: C.error),
+          onPressed: () => setState(() => _archived = true),
+          child: const Text('Archive farm'),
+        ),
+        if (_archived)
+          TextButton(
+            onPressed: () => context.go('/farms'),
+            child: const Text('Farm archived. Return to My Farms'),
+          ),
+      ],
+    ),
+  );
 }

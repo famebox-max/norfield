@@ -588,6 +588,7 @@
   },
   "alertsViewListing": "View listing",
   "alertsListingGone": "This listing is no longer available.",
+  "alertsTotal": "Total set",
   "alertsSubtitle": "Get notified when matching harvests are forecast.",
   "alertsEmptyTitle": "You have no alerts yet.",
   "alertsEmptyHint": "Set an alert to hear about harvests before they reach the market.",

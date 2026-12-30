@@ -122,8 +122,9 @@ class _AlertFormScreenState extends State<AlertFormScreen> {
                 controller: _quality,
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(labelText: l10n.alertsQualityLabel),
-                validator: (text) =>
-                    _isValid(text, max: 100) ? null : l10n.alertsQualityError,
+                validator: (text) => _isValid(text, max: 100)
+                    ? null
+                    : l10n.alertsQualityError,
               ),
               gap,
               _dropdown(l10n.alertsTrustLabel, _trust, {

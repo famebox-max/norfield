@@ -30,18 +30,19 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
         .showSnackBar(SnackBar(content: Text(l10n.notBuiltYet(feature))));
   }
 
-  Widget _card(List<Widget> children, {Color color = Colors.white}) => Container(
-    padding: const EdgeInsets.all(16),
-    decoration: BoxDecoration(
-      color: color,
-      border: Border.all(color: kOutline),
-      borderRadius: BorderRadius.circular(8),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: children,
-    ),
-  );
+  Widget _card(List<Widget> children, {Color color = Colors.white}) =>
+      Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: color,
+          border: Border.all(color: kOutline),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: children,
+        ),
+      );
 
   Widget _section(String title) => Padding(
     padding: const EdgeInsets.only(top: 20, bottom: 12),
@@ -159,10 +160,7 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
             _section(l10n.listingQualityTitle),
             _card([
               Text(l10n.listingOutOf(item.quality), style: kHeading),
-              Text(
-                l10n.listingUpdated(item.updatedMinutesAgo),
-                style: kSmall,
-              ),
+              Text(l10n.listingUpdated(item.updatedMinutesAgo), style: kSmall),
               const Divider(),
               _row(l10n.listingSoil, reading(item.soil)),
               _row(l10n.listingTemperature, reading(item.temperature)),
@@ -192,7 +190,10 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                 const Divider(),
                 _row(l10n.listingDaysLeft, l10n.listingDays(item.daysLeft)),
                 _row(l10n.listingDataPoints, l10n.listingLogs(item.logs)),
-                _row(l10n.listingAlerted, l10n.listingBuyers(item.buyersAlerted)),
+                _row(
+                  l10n.listingAlerted,
+                  l10n.listingBuyers(item.buyersAlerted),
+                ),
                 Text(l10n.listingGenerated(item.forecastDays), style: kSmall),
               ]),
             ],

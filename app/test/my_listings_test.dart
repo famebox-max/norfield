@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+﻿import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:farmlink/screens/my_listings_screen.dart';
 import 'package:farmlink/l10n/app_localizations.dart';
@@ -9,8 +9,7 @@ void main() {
       const MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: MyListingsScreen(),
-      ),
+        home: MyListingsScreen()),
     );
     expect(find.text('Roma Tomatoes · 200 kg'), findsWidgets);
 
@@ -27,8 +26,7 @@ void main() {
       const MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: MyListingsScreen(initialListings: []),
-      ),
+        home: MyListingsScreen(initialListings: [])),
     );
     expect(find.text('No listings yet'), findsOneWidget);
   });

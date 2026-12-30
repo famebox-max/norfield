@@ -1,9 +1,11 @@
-﻿import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:farmlink/data/fake_my_listings_data.dart';
+
 import '../widgets/norfield_widgets.dart';
 
 enum _ListingTab { all, active, sold, draft }
+
 enum _SortOption { newest, price, quality }
 
 class MyListingsScreen extends StatefulWidget {
@@ -44,9 +46,11 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
   void _delist(String id) {
     setState(() {
       _items = _items
-          .map((item) => item.id == id
-              ? item.copyWith(status: ListingStatus.delisted)
-              : item)
+          .map(
+            (item) => item.id == id
+                ? item.copyWith(status: ListingStatus.delisted)
+                : item,
+          )
           .toList();
       _toastMessage = 'Listing delisted from the marketplace.';
     });
@@ -55,9 +59,11 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
   void _publish(String id) {
     setState(() {
       _items = _items
-          .map((item) => item.id == id
-              ? item.copyWith(status: ListingStatus.active)
-              : item)
+          .map(
+            (item) => item.id == id
+                ? item.copyWith(status: ListingStatus.active)
+                : item,
+          )
           .toList();
       _toastMessage = 'Draft published! Matching buyers have been notified.';
     });
@@ -76,24 +82,30 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
       return matchesTab && matchesFarm;
     }).toList();
 
-    filtered.sort((a, b) => switch (_sortBy) {
-          _SortOption.newest => a.ageOrder.compareTo(b.ageOrder),
-          _SortOption.price => b.pricePerKgXaf.compareTo(a.pricePerKgXaf),
-          _SortOption.quality =>
-            (b.qualityScore ?? -1).compareTo(a.qualityScore ?? -1),
-        });
+    filtered.sort(
+      (a, b) => switch (_sortBy) {
+        _SortOption.newest => a.ageOrder.compareTo(b.ageOrder),
+        _SortOption.price => b.pricePerKgXaf.compareTo(a.pricePerKgXaf),
+        _SortOption.quality => (b.qualityScore ?? -1).compareTo(
+          a.qualityScore ?? -1,
+        ),
+      },
+    );
     return filtered;
   }
 
   @override
   Widget build(BuildContext context) {
     final totalCount = _items.length;
-    final activeCount =
-        _items.where((e) => e.status == ListingStatus.active).length;
-    final soldCount =
-        _items.where((e) => e.status == ListingStatus.sold).length;
-    final draftCount =
-        _items.where((e) => e.status == ListingStatus.draft).length;
+    final activeCount = _items
+        .where((e) => e.status == ListingStatus.active)
+        .length;
+    final soldCount = _items
+        .where((e) => e.status == ListingStatus.sold)
+        .length;
+    final draftCount = _items
+        .where((e) => e.status == ListingStatus.draft)
+        .length;
     final visibleItems = _filteredItems;
 
     return Scaffold(
@@ -115,8 +127,11 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.info_outline,
-                      size: 20, color: Color(0xFF085041)),
+                  const Icon(
+                    Icons.info_outline,
+                    size: 20,
+                    color: Color(0xFF085041),
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -152,18 +167,15 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
                     SizedBox(height: 4),
                     Text(
                       'Track active offers, drafts, and completed sales.',
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Color(0xFF5F5E5A),
-                      ),
+                      style: TextStyle(fontSize: 14, color: Color(0xFF5F5E5A)),
                     ),
                   ],
                 ),
               ),
               const SizedBox(width: 8),
               FilledButton.icon(
-                onPressed: widget.onCreateListing ??
-                    () => context.go('/listing-form'),
+                onPressed:
+                    widget.onCreateListing ?? () => context.go('/listing-form'),
                 icon: const Icon(Icons.add, size: 18),
                 label: const Text('New listing'),
                 style: FilledButton.styleFrom(
@@ -179,7 +191,9 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
           // 4 Metric cards
           Row(
             children: [
-              Expanded(child: _MetricTile(label: 'Total', value: '$totalCount')),
+              Expanded(
+                child: _MetricTile(label: 'Total', value: '$totalCount'),
+              ),
               const SizedBox(width: 6),
               Expanded(
                 child: _MetricTile(
@@ -189,7 +203,9 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
                 ),
               ),
               const SizedBox(width: 6),
-              Expanded(child: _MetricTile(label: 'Sold', value: '$soldCount')),
+              Expanded(
+                child: _MetricTile(label: 'Sold', value: '$soldCount'),
+              ),
               const SizedBox(width: 6),
               Expanded(
                 child: _MetricTile(
@@ -207,7 +223,10 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
           // Status filter tabs
           SegmentedButton<_ListingTab>(
             segments: [
-              ButtonSegment(value: _ListingTab.all, label: Text('All ($totalCount)')),
+              ButtonSegment(
+                value: _ListingTab.all,
+                label: Text('All ($totalCount)'),
+              ),
               ButtonSegment(
                 value: _ListingTab.active,
                 label: Text('Active ($activeCount)'),
@@ -319,7 +338,8 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
                   ),
                   const SizedBox(height: 12),
                   OutlinedButton(
-                    onPressed: widget.onCreateListing ??
+                    onPressed:
+                        widget.onCreateListing ??
                         () => context.go('/listing-form'),
                     child: const Text('New listing'),
                   ),
@@ -332,7 +352,8 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
                 padding: const EdgeInsets.only(bottom: 12),
                 child: _ListingCard(
                   item: item,
-                  onEdit: widget.onEditListing ??
+                  onEdit:
+                      widget.onEditListing ??
                       () => context.go('/listing-form?mode=edit'),
                   onRecordSale:
                       widget.onRecordSale ?? () => context.go('/record-sale'),
@@ -422,25 +443,25 @@ class _ListingCard extends StatelessWidget {
 
     final (badgeText, badgeBg, badgeFg) = switch (item.status) {
       ListingStatus.active => (
-          'Active',
-          const Color(0xFFEAF3DE),
-          const Color(0xFF27500A),
-        ),
+        'Active',
+        const Color(0xFFEAF3DE),
+        const Color(0xFF27500A),
+      ),
       ListingStatus.draft => (
-          'Draft',
-          const Color(0xFFFAEEDA),
-          const Color(0xFF854F0B),
-        ),
+        'Draft',
+        const Color(0xFFFAEEDA),
+        const Color(0xFF854F0B),
+      ),
       ListingStatus.sold => (
-          'Sold',
-          const Color(0xFFE8E5DC),
-          const Color(0xFF444441),
-        ),
+        'Sold',
+        const Color(0xFFE8E5DC),
+        const Color(0xFF444441),
+      ),
       ListingStatus.delisted => (
-          'Delisted',
-          const Color(0xFFFCEBEB),
-          const Color(0xFFA32D2D),
-        ),
+        'Delisted',
+        const Color(0xFFFCEBEB),
+        const Color(0xFFA32D2D),
+      ),
     };
 
     return Container(
@@ -672,7 +693,10 @@ class _ChipTag extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(4)),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(4),
+      ),
       child: Text(
         text,
         style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: fg),
