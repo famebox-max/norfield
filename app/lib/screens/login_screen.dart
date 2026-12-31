@@ -37,7 +37,10 @@ class _LoginScreenState extends State<LoginScreen> {
       final data = await Api.post('/auth/login', {'email': _email.text.trim(), 'password': _password.text});
       Api.token = data['access_token'];
       // TODO: open the farmer, buyer or admin home based on data['user']['role']
-      if (mounted) context.go('/');
+      if (mounted) {
+        final role = data['user']['role'];
+        context.go(role == 'farmer' ? '/dashboard' : role == 'buyer' ? '/marketplace' : '/');
+      }
     } on ApiException catch (e) {
       if (mounted) _show(e.message);
     } catch (_) {

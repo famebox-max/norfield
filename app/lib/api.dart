@@ -9,10 +9,15 @@ const baseUrl = 'http://10.0.2.2:8000/api/v1'; // 10.0.2.2 = your PC from the An
 class Api {
   static String? token;
 
+  // Fake mode only: the role chosen at sign-up, by email.
+  static final _fakeRoles = <String, Object?>{};
+
   static Future<Map<String, dynamic>> post(String path, Map<String, dynamic> body) async {
     if (useFakeApi) {
       await Future.delayed(const Duration(milliseconds: 600));
-      return {'access_token': 'fake', 'user': {'role': 'farmer', 'first_name': 'Jean'}};
+      final email = (body['email'] as String?)?.toLowerCase();
+      if (path == '/auth/register') _fakeRoles[email ?? ''] = body['role'];
+      return {'access_token': 'fake', 'user': {'role': _fakeRoles[email] ?? 'farmer', 'first_name': 'Jean'}};
     }
     final res = await http
         .post(Uri.parse('$baseUrl$path'),

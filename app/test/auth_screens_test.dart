@@ -1,9 +1,10 @@
 // Purpose: Checks the login and sign-up screens.
 import 'package:farmlink/main.dart';
 import 'package:farmlink/router.dart';
-import 'package:farmlink/screens/start_screen.dart';
+import 'package:farmlink/screens/dashboard_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:farmlink/screens/marketplace_screen.dart';
 
 Future<void> open(WidgetTester tester) async {
   tester.view.physicalSize = const Size(800, 2000);
@@ -41,7 +42,7 @@ void main() {
     await open(tester);
     await fill(tester, ['jean@example.com', 'Test123!']);
     await tap(tester, find.text('Log in to my account'));
-    expect(find.byType(StartScreen), findsOneWidget);
+    expect(find.byType(DashboardScreen), findsOneWidget);
   });
 
   testWidgets('register: empty fields show errors', (tester) async {
@@ -66,5 +67,22 @@ void main() {
     await tap(tester, find.byType(Checkbox));
     await tap(tester, find.text('Create my account'));
     expect(find.text('Account created. Please log in.'), findsOneWidget);
+  });
+
+    testWidgets('login: a buyer opens the marketplace', (tester) async {
+    await open(tester);
+    await tap(tester, find.text('Create a free account'));
+    await tap(tester, find.byIcon(Icons.storefront_outlined));
+    await tap(tester, find.text('Continue to details'));
+    await fill(tester, [
+      'Awa', 'Test', 'awa@example.com',
+      '671234568', 'Test123!', 'Test123!',
+    ]);
+    await tap(tester, find.text('Review details'));
+    await tap(tester, find.byType(Checkbox));
+    await tap(tester, find.text('Create my account'));
+    await fill(tester, ['awa@example.com', 'Test123!']);
+    await tap(tester, find.text('Log in to my account'));
+    expect(find.byType(MarketplaceScreen), findsOneWidget);
   });
 }
