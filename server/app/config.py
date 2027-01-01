@@ -10,11 +10,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=ENV_FILE, extra="ignore")
 
     app_name: str = "Norfield"
-    db_host: str = "localhost"
-    db_port: int = 3306
-    db_name: str = ""
-    db_user: str = ""
-    db_password: str = ""
+    database_url: str = ""
 
 
 settings = Settings()
