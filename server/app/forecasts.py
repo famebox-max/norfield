@@ -3,7 +3,7 @@ from datetime import date
 
 from fastapi import APIRouter, Depends
 
-from app import alerts_store, forecasts_store, notifications_store
+from app import crops, forecasts_store, notifications_store
 from app.auth import current_login
 from app.errors import ApiError
 
@@ -19,7 +19,7 @@ def farmer(current: tuple = Depends(current_login)) -> dict:
 
 def buyers_alerted(forecast_id: int) -> int:
     rows = notifications_store.for_forecast(forecast_id)
-    return len({r["user_id"] for r in rows if r["alert_id"]})
+    return len({r["recipient_id"] for r in rows if r["alert_id"]})
 
 
 def item(forecast: dict, today: date) -> dict:
@@ -29,9 +29,9 @@ def item(forecast: dict, today: date) -> dict:
         "farm_id": forecast["farm_id"],
         "farm_name": forecast["farm_name"],
         "crop_id": forecast["crop_id"],
-        "crop_name": alerts_store.CROPS.get(forecast["crop_id"]),
+        "crop_name": crops.all_crops()[forecast["crop_id"]]["name"],
         "region_id": forecast["region_id"],
-        "status": "active" if end >= today else "completed",
+        "status": forecast["status"],
         "predicted_window_start": start.isoformat(),
         "predicted_window_end": end.isoformat(),
         "days_to_harvest": max((start - today).days, 0),

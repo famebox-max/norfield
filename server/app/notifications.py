@@ -19,7 +19,8 @@ TABS = {
         "trust_alerts": {"low_trust"},
     },
 }
-FIELDS = ("id", "type_code", "title", "message", "alert_id", "forecast_id")
+FIELDS = ("id", "type_code", "message", "alert_id", "forecast_id")
+TITLES = {"forecast_ready": "Harvest forecast ready", "alert_registered": "Alert registered"}
 
 
 def grouped(user: dict, rows: list[dict]) -> dict[str, list[dict]]:
@@ -42,6 +43,7 @@ def list_notifications(tab: str = "all", current: tuple = Depends(current_login)
     return {
         "items": [
             {name: row[name] for name in FIELDS}
+            | {"title": TITLES.get(row["type_code"], "Notification")}
             | {"created_at": row["created_at"].isoformat(), "is_read": bool(row["read_at"])}
             for row in groups[tab]
         ],

@@ -4,7 +4,7 @@ from datetime import date, timedelta
 import pytest
 from fastapi.testclient import TestClient
 
-from app import alerts_store, forecast_rules, forecasts_store, notifications_store, notify, store
+from app import alerts_store, crops, forecast_rules, forecasts_store, notifications_store, notify, store
 from app.demo_forecast import sample_readings
 from app.main import app
 
@@ -31,7 +31,7 @@ def empty():
 def make_forecast() -> None:
     user = store.find_user_by_email("farmer31@example.test")
     today = date.today()
-    result = forecast_rules.build(1, today - timedelta(days=86), sample_readings(today), today)
+    result = forecast_rules.build(crops.all_crops()[1], today - timedelta(days=86), sample_readings(today), today)
     saved = forecasts_store.save({"farm_id": user["id"], "farmer_id": user["id"],
                                   "farm_name": "Test farm", "region_id": 10, "crop_id": 1, **result})
     notify.forecast_ready(saved)
@@ -41,7 +41,7 @@ def make_forecast() -> None:
 def test_matching_forecast_triggers_the_alert():
     farmer, buyer = log_in("farmer", "31"), log_in("buyer", "32")
     client.post("/api/v1/alerts", headers=buyer, json={"crop_id": 1})
-    client.post("/api/v1/alerts", headers=buyer, json={"crop_id": 4})
+    client.post("/api/v1/alerts", headers=buyer, json={"crop_id": 5})
     make_forecast()
     listed = client.get("/api/v1/notifications", headers=buyer).json()
     assert listed["counts"]["all"] == 3  # two registered, one match

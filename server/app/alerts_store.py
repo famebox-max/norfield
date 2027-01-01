@@ -5,9 +5,6 @@ from datetime import datetime, timezone
 from app.config import settings
 from app.db import connect
 
-# Same list as database/schema_alerts.sql.
-CROPS = {1: "Roma Tomatoes", 2: "Irish Potatoes", 3: "Sweet Cassava", 4: "Plantain"}
-
 _alerts: dict[int, dict] = {}
 _ids = itertools.count(1)
 

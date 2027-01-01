@@ -2,7 +2,7 @@
 from decimal import Decimal
 from fastapi import APIRouter, Body, Depends
 
-from app import alerts_store, notifications_store, notify, store
+from app import alerts_store, crops, notifications_store, notify, store
 from app.auth import current_login
 from app.errors import ApiError, validation_error
 
@@ -10,7 +10,7 @@ router = APIRouter(prefix="/api/v1/alerts", tags=["alerts"])
 
 EMPTY = {
     "crop_id": None, "crop_category": None, "region_id": None, "min_quality_score": 0,
-    "min_trust_score": None, "min_quantity_kg": None, "channel": "in_app",
+    "min_trust_score": 0, "min_quantity_kg": 0, "channel": "in_app",
 }
 
 
@@ -39,7 +39,7 @@ def check(alert: dict) -> None:
     crop, category, region = alert["crop_id"], alert["crop_category"], alert["region_id"]
     if crop is not None and category is not None:
         fail("crop_id", "not_allowed", "Choose a crop or a category, not both.")
-    if crop is not None and (type(crop) is not int or crop not in alerts_store.CROPS):
+    if crop is not None and (type(crop) is not int or crop not in crops.all_crops()):
         fail("crop_id", "does_not_exist", "This crop does not exist.")
     if category is not None and (not isinstance(category, str) or category not in store.CROP_CATEGORIES):
         fail("crop_category", "does_not_exist", "This category does not exist.")
@@ -47,7 +47,7 @@ def check(alert: dict) -> None:
         fail("region_id", "does_not_exist", "This region does not exist.")
     in_range("min_quality_score", 0, 100, whole=True)
     in_range("min_trust_score", 0, 5)
-    in_range("min_quantity_kg", 0, None)
+    in_range("min_quantity_kg", 0, 999999.99)
     if alert["channel"] not in ("in_app", "email", "sms"):
         fail("channel", "not_allowed", "Unknown channel.")
     if errors:
@@ -64,7 +64,7 @@ def item(alert: dict) -> dict:
     return {
         **{field: alert[field] for field in EMPTY},
         "id": alert["id"],
-        "crop_name": alerts_store.CROPS.get(alert["crop_id"]),
+        "crop_name": crops.all_crops().get(alert["crop_id"], {}).get("name"),
         "min_trust_score": number(alert["min_trust_score"]),
         "min_quantity_kg": number(alert["min_quantity_kg"]),
         "is_active": alert["is_active"],

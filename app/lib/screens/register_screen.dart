@@ -8,7 +8,7 @@ import '../theme/app_theme.dart';
 import '../widgets/auth_widgets.dart';
 
 // TODO: load both lists from GET /reference. IDs must match the database seed.
-const regions = ['Adamawa', 'Centre', 'East', 'Far North', 'Littoral', 'North', 'North West', 'South', 'South West', 'West'];
+const regions = ['Adamawa', 'Centre', 'East', 'Far North', 'Littoral', 'North', 'North-West', 'South', 'South-West', 'West'];
 const categories = ['Vegetables', 'Grains', 'Fruits'];
 
 class RegisterScreen extends StatefulWidget {

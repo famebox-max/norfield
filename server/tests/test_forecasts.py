@@ -3,7 +3,7 @@ from datetime import date, timedelta
 
 from fastapi.testclient import TestClient
 
-from app import forecast_rules, forecasts_store, store
+from app import crops, forecast_rules, forecasts_store, store
 from app.demo_forecast import sample_readings
 from app.main import app
 
@@ -13,7 +13,7 @@ URL = "/api/v1/forecasts"
 
 def test_window_and_scores():
     today = date.today()
-    result = forecast_rules.build(1, today - timedelta(days=86), sample_readings(today), today)
+    result = forecast_rules.build(crops.all_crops()[1], today - timedelta(days=86), sample_readings(today), today)
     assert result["predicted_window_start"] == today + timedelta(days=14)
     assert result["moisture_trend_score"] == 85.71
     assert result["temperature_trend_score"] == 100
@@ -23,7 +23,7 @@ def test_window_and_scores():
 def test_too_little_data():
     today = date.today()
     readings = [r for r in sample_readings(today) if r["recorded_at"].date() != today]
-    assert forecast_rules.build(1, today, readings, today) is None
+    assert forecast_rules.build(crops.all_crops()[1], today, readings, today) is None
 
 
 def test_farmer_sees_only_own_forecast():
@@ -42,7 +42,7 @@ def test_farmer_sees_only_own_forecast():
     owner, other = headers
     user = store.find_user_by_email("farmer21@example.test")
     today = date.today()
-    result = forecast_rules.build(1, today - timedelta(days=86), sample_readings(today), today)
+    result = forecast_rules.build(crops.all_crops()[1], today - timedelta(days=86), sample_readings(today), today)
     data = {"farm_id": user["id"], "farmer_id": user["id"], "farm_name": "Test farm",
             "region_id": 10, "crop_id": 1, **result}
     first = forecasts_store.save(data)

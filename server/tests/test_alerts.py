@@ -64,3 +64,11 @@ def test_edit_works_with_database_decimals():
     alerts_store.update(alert_id, {"min_trust_score": Decimal("3.50"), "min_quantity_kg": Decimal("10")})
     reply = client.patch(f"{URL}/{alert_id}", headers=me, json={"min_quality_score": 80})
     assert reply.status_code == 200
+
+def test_defaults_and_editing_with_numbers():
+    me = log_in("buyer", "+237600000016")
+    made = client.post(URL, headers=me, json={}).json()
+    assert made["min_trust_score"] == 0 and made["min_quantity_kg"] == 0
+    url = f"{URL}/{made['id']}"
+    client.patch(url, headers=me, json={"min_trust_score": 3.5, "min_quantity_kg": 50})
+    assert client.patch(url, headers=me, json={"crop_id": 6}).status_code == 200
