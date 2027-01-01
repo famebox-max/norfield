@@ -52,3 +52,11 @@ def update(alert_id: int, data: dict) -> None:
 def clear() -> None:
     """Empty the memory copy (used by tests)."""
     _alerts.clear()
+
+
+def all_active() -> list[dict]:
+    """Every buyer's active alerts (for matching)."""
+    if not settings.database_url:
+        return [a for a in _alerts.values() if a["is_active"]]
+    with connect() as conn:
+        return conn.execute("select * from buyer_alerts where is_active").fetchall()

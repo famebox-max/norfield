@@ -3,7 +3,7 @@
 import sys
 from datetime import date, datetime, time, timedelta, timezone
 
-from app import forecast_rules, forecasts_store, store
+from app import forecast_rules, forecasts_store, notify, store
 from app.config import settings
 
 
@@ -31,4 +31,5 @@ if __name__ == "__main__":
         {"farm_id": user["id"], "farmer_id": user["id"], "farm_name": "Sample farm",
          "region_id": 10, "crop_id": 1, **result}
     )
+    notify.forecast_ready(saved)
     print("Sample forecast saved. Confidence:", saved["confidence_score"])

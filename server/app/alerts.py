@@ -2,7 +2,7 @@
 from decimal import Decimal
 from fastapi import APIRouter, Body, Depends
 
-from app import alerts_store, store
+from app import alerts_store, notifications_store, notify, store
 from app.auth import current_login
 from app.errors import ApiError, validation_error
 
@@ -55,8 +55,12 @@ def check(alert: dict) -> None:
 
 
 def item(alert: dict) -> dict:
-    """What the app receives. "triggered" comes with forecasts and notifications."""
+    """What the app receives."""
     number = lambda value: None if value is None else float(value)
+    matched = any(
+        n["alert_id"] == alert["id"] and n["forecast_id"]
+        for n in notifications_store.for_user(alert["buyer_id"])
+    )
     return {
         **{field: alert[field] for field in EMPTY},
         "id": alert["id"],
@@ -64,7 +68,7 @@ def item(alert: dict) -> dict:
         "min_trust_score": number(alert["min_trust_score"]),
         "min_quantity_kg": number(alert["min_quantity_kg"]),
         "is_active": alert["is_active"],
-        "status": "watching" if alert["is_active"] else "inactive",
+        "status": ("triggered" if matched else "watching") if alert["is_active"] else "inactive",
         "created_at": alert["created_at"].isoformat(),
         "matched_listing": None,
         "forecast": None,
@@ -92,7 +96,9 @@ def create_alert(data: dict = Body(), user: dict = Depends(buyer)):
     alert = {field: data.get(field, default) for field, default in EMPTY.items()}
     alert = {k: EMPTY[k] if v is None else v for k, v in alert.items()}
     check(alert)
-    return item(alerts_store.add(user["id"], {**alert, "is_active": True}))
+    saved = alerts_store.add(user["id"], {**alert, "is_active": True})
+    notify.alert_saved(saved)
+    return item(saved)
 
 
 def owned(alert_id: int, user: dict) -> dict:
@@ -117,6 +123,7 @@ def edit_alert(alert_id: int, data: dict = Body(), user: dict = Depends(buyer)):
         changes["is_active"] = data["is_active"]
     if changes:
         alerts_store.update(alert_id, changes)
+        notify.alert_saved(owned(alert_id, user))
     return item(owned(alert_id, user))
 
 
