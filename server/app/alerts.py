@@ -1,4 +1,5 @@
 # Purpose: Harvest alerts for buyers (API-035 to API-038).
+from decimal import Decimal
 from fastapi import APIRouter, Body, Depends
 
 from app import alerts_store, store
@@ -104,6 +105,7 @@ def owned(alert_id: int, user: dict) -> dict:
 @router.patch("/{alert_id}")
 def edit_alert(alert_id: int, data: dict = Body(), user: dict = Depends(buyer)):
     old = owned(alert_id, user)
+    old = {k: float(v) if isinstance(v, Decimal) else v for k, v in old.items()}
     changes = {k: EMPTY[k] if v is None else v for k, v in data.items() if k in EMPTY}
     merged = {field: old[field] for field in EMPTY} | changes
     check(merged)

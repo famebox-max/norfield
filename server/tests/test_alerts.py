@@ -53,3 +53,14 @@ def test_only_the_owner_and_only_buyers():
     assert client.delete(f"{URL}/{alert_id}", headers=other).status_code == 404
     assert client.get(URL, headers=farmer).status_code == 403
     assert client.get(URL).status_code == 401
+
+
+def test_edit_works_with_database_decimals():
+    from decimal import Decimal
+
+    me = log_in("buyer", "+237600000016")
+    alert_id = client.post(URL, headers=me, json={"min_trust_score": 3.5, "min_quantity_kg": 10}).json()["id"]
+    # Supabase returns these two columns as Decimal.
+    alerts_store.update(alert_id, {"min_trust_score": Decimal("3.50"), "min_quantity_kg": Decimal("10")})
+    reply = client.patch(f"{URL}/{alert_id}", headers=me, json={"min_quality_score": 80})
+    assert reply.status_code == 200
