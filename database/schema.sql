@@ -1,8 +1,12 @@
 -- Accounts and login. Safe to run more than once.
+-- Tables live in the "farmlink" schema (see the database design).
+create schema if not exists farmlink;
+set search_path to farmlink;
+
 create table if not exists regions (id smallint primary key, name text not null unique);
 insert into regions (id, name) values
   (1,'Adamawa'),(2,'Centre'),(3,'East'),(4,'Far North'),(5,'Littoral'),
-  (6,'North'),(7,'North West'),(8,'South'),(9,'South West'),(10,'West')
+  (6,'North'),(7,'North-West'),(8,'South'),(9,'South-West'),(10,'West')
 on conflict do nothing;
 
 create table if not exists crop_categories (name text primary key);
@@ -17,14 +21,23 @@ create table if not exists users (
   password_hash text not null,
   verification_status text not null default 'pending'
     check (verification_status in ('pending','verified','rejected')),
+  reviewed_by bigint references users (id),
+  reviewed_at timestamptz,
+  rejection_reason text,
   suspended_at timestamptz,
+  suspension_reason text,
   deleted_at timestamptz,
   failed_login_count int not null default 0,
   locked_until timestamptz,
   created_at timestamptz not null default now(),
-  unique (id, role)
+  updated_at timestamptz not null default now(),
+  unique (id, role),
+  check ((verification_status = 'pending') = (reviewed_at is null)),
+  check ((verification_status = 'rejected') = (rejection_reason is not null)),
+  check ((suspended_at is null) = (suspension_reason is null))
 );
 create unique index if not exists users_email_lower_uq on users (lower(email));
+create index if not exists users_role_status_idx on users (role, verification_status);
 
 create table if not exists farmer_profiles (
   user_id bigint primary key,
@@ -32,13 +45,19 @@ create table if not exists farmer_profiles (
   phone text not null unique check (phone ~ '^\+237[0-9]{9}$'),
   region_id smallint not null references regions (id),
   primary_crop_category text not null references crop_categories (name),
+  total_earnings_xaf bigint not null default 0 check (total_earnings_xaf >= 0),
+  profile_completeness smallint not null default 0
+    check (profile_completeness between 0 and 100),
   foreign key (user_id, role) references users (id, role) on delete cascade
 );
+create index if not exists farmer_profiles_region_idx on farmer_profiles (region_id);
 
 create table if not exists buyer_profiles (
   user_id bigint primary key,
   role text not null default 'buyer' check (role = 'buyer'),
   phone text not null unique check (phone ~ '^\+237[0-9]{9}$'),
+  preferred_region_id smallint references regions (id),
+  produce_interest_category text references crop_categories (name),
   foreign key (user_id, role) references users (id, role) on delete cascade
 );
 
